@@ -2,7 +2,7 @@
 
 Russian translations are incremental. English remains the fallback; Swedish remains the original default. Russian can be selected in account and association settings. The backend also recognizes ru-RU.
 
-Coverage: 2244 of 6,477 source keys are present in the Russian dictionary (including intentionally unchanged names and identifiers), plus 32 additional Russian plural forms. Remaining: 4233 source keys. The initial 1,337 keys were expanded with registration, activation, documents, bookings, news, motions, key orders, core register and issue screens, fees and charges.
+Coverage: 3064 of 6478 source keys are present in the Russian dictionary (including intentionally unchanged names and identifiers), plus 58 additional Russian plural forms. Remaining: 3414 source keys. The third iteration adds 819 keys, emphasizing administration, communications, the registers, issue handling and work orders, meetings and events.
 
 Review translations in context, especially legal and financial terms. Russian localization does not change Swedish statutory rules, currency, data formats or seeded data in an existing installation.
 
