@@ -26,9 +26,9 @@ export function startViewerRead(): number {
  * Switches the interface to the language a person saved, once their stored
  * locale is known.
  *
- * The page starts in Swedish, before anyone is signed in, and the settings
+ * The page starts in Russian, before anyone is signed in, and the settings
  * panel switches the language only at the moment of saving - so without this a
- * fresh load would speak Swedish again to someone who chose English.
+ * fresh load would speak Russian again to someone who chose English.
  *
  * Called with the answer to every read of the viewer, which many screens make
  * for themselves and which can end in any order. Only the newest answer counts:

@@ -3,7 +3,7 @@ import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 
 /** The language before anyone is signed in. */
-export const DEFAULT_LANGUAGE = "sv";
+export const DEFAULT_LANGUAGE = "ru";
 
 void i18n.use(initReactI18next).init({
   resources,

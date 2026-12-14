@@ -1,6 +1,11 @@
 import { cleanup } from "@testing-library/react";
 import { afterEach } from "vite-plus/test";
 
+import i18n from "./src/i18n";
+
+// Existing upstream UI fixtures assert Swedish copy. Production starts in Russian.
+await i18n.changeLanguage("sv");
+
 /**
  * Unmounts rendered components between tests.
  *

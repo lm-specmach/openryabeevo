@@ -120,9 +120,9 @@ describe("the preferred locale", () => {
     answerSave({ ok: true, value: { preferredLocale: "en" } });
 
     await waitFor(() => {
-      expect(screen.getByText(/sparat/i)).toBeTruthy();
+      expect(screen.getByText("Сохранено")).toBeTruthy();
     });
-    expect(i18n.language).toBe("sv");
+    expect(i18n.language).toBe("ru");
   });
 
   it("leaves the interface alone when the save is refused", async () => {

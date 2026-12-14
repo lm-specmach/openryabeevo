@@ -52,7 +52,7 @@ jobs:
 
       - name: Test user interface localization
         working-directory: apps/web
-        run: pnpm exec vp test run src/i18n/apply-viewer-locale.test.ts src/settings/ProfilePanel.test.tsx src/settings/HousingCooperativePanel.test.tsx src/ui/money.test.ts src/fees/FeesScreen.test.tsx src/charges/ChargesScreen.test.tsx src/charges/RecordChargePanel.test.tsx src/accounting/AccountingBasisPanel.test.tsx
+        run: pnpm exec vp test run src/i18n/apply-viewer-locale.test.ts src/routes/SignInRoute.test.tsx src/auth/SignInScreen.test.tsx src/settings/ProfilePanel.test.tsx src/settings/HousingCooperativePanel.test.tsx src/ui/money.test.ts src/fees/FeesScreen.test.tsx src/charges/ChargesScreen.test.tsx src/charges/RecordChargePanel.test.tsx src/accounting/AccountingBasisPanel.test.tsx
 
       - name: Build image
         run: |

@@ -1,6 +1,6 @@
 # Russian localization (in progress)
 
-Russian translations are incremental. English remains the fallback; Swedish remains the original default. Russian can be selected in account and association settings. The backend also recognizes ru-RU.
+Russian translations are incremental. English remains the fallback; Russian is the default language of the web interface before sign-in and after sign-out; saved user preferences still apply after sign-in. The backend and existing association defaults are unchanged. Russian can be selected in account and association settings. The backend also recognizes ru-RU.
 
 Coverage: 3492 of 6478 source keys are present in the Russian dictionary (including intentionally unchanged names and identifiers), plus 62 additional Russian plural forms. Remaining: 2986 source keys. This iteration includes email templates, SMS, moving and transfer workflows, fees, charges, accounting, and data access reports.
 

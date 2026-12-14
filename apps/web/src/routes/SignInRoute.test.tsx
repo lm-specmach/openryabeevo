@@ -84,7 +84,7 @@ const REQUEST =
   "&ba_param=response_type&ba_param=scope&sig=c2lnbmF0dXJl";
 
 const requestLink = () =>
-  screen.queryByRole("link", { name: "Ansök om konto" });
+  screen.queryByRole("link", { name: "Запросить учётную запись" });
 
 /** Puts an address in the bar without the router having built it. */
 function atAddress(searchString: string): void {
@@ -93,9 +93,12 @@ function atAddress(searchString: string): void {
 
 async function signInWithAPassword(): Promise<void> {
   const person = userEvent.setup();
-  await person.type(screen.getByLabelText("E-postadress"), "anna@example.test");
-  await person.type(screen.getByLabelText("Lösenord"), "ett lösenord");
-  await person.click(screen.getByRole("button", { name: "Logga in" }));
+  await person.type(
+    screen.getByLabelText("Адрес электронной почты"),
+    "anna@example.test",
+  );
+  await person.type(screen.getByLabelText("Пароль"), "ett lösenord");
+  await person.click(screen.getByRole("button", { name: "Войти" }));
 }
 
 beforeEach(() => {
@@ -116,15 +119,21 @@ describe("the language of the sign-in screen", () => {
     await i18n.changeLanguage("sv");
   });
 
-  it("is Swedish after a session in English ended", async () => {
+  it("is Russian after a session in English ended", async () => {
     await i18n.changeLanguage("en");
 
     render(<SignInRoute />);
 
+    expect(await screen.findByRole("heading", { name: "Войти" })).toBeTruthy();
+    expect(i18n.language).toBe("ru");
+    expect(screen.getByLabelText("Адрес электронной почты")).toBeTruthy();
+    expect(screen.getByLabelText("Пароль")).toBeTruthy();
     expect(
-      await screen.findByRole("heading", { name: "Logga in" }),
+      screen.getByRole("button", { name: "Войти с помощью ключа доступа" }),
     ).toBeTruthy();
-    expect(i18n.language).toBe("sv");
+    expect(
+      screen.getByRole("button", { name: /Отправить ссылку для входа/i }),
+    ).toBeTruthy();
   });
 });
 
@@ -153,7 +162,7 @@ describe("the link to the request form", () => {
     });
     expect(requestLink()).toBeNull();
     // The screen itself is unaffected: this is only about the extra way in.
-    expect(screen.getByRole("heading", { name: "Logga in" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Войти" })).toBeTruthy();
   });
 
   it("is absent when the instance cannot be asked", async () => {
@@ -199,10 +208,11 @@ describe("the address somebody asked for", () => {
     await signInWithAPassword();
 
     const person = userEvent.setup();
-    await person.type(await screen.findByLabelText("Engångskod"), "123456");
-    await person.click(
-      screen.getByRole("button", { name: "Slutför inloggningen" }),
+    await person.type(
+      await screen.findByLabelText("Одноразовый код"),
+      "123456",
     );
+    await person.click(screen.getByRole("button", { name: "Завершить вход" }));
 
     await waitFor(() => {
       expect(navigate).toHaveBeenCalledWith({ href: "/meetings" });
@@ -310,11 +320,11 @@ describe("a sign-in link", () => {
   async function askForALink(): Promise<void> {
     const person = userEvent.setup();
     await person.type(
-      screen.getByLabelText("E-postadress"),
+      screen.getByLabelText("Адрес электронной почты"),
       "anna@example.test",
     );
     await person.click(
-      screen.getByRole("button", { name: /inloggningslänk/i }),
+      screen.getByRole("button", { name: /Отправить ссылку для входа/i }),
     );
   }
 
