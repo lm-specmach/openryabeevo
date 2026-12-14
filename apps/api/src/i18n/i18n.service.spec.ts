@@ -29,6 +29,8 @@ describe("I18nService", () => {
     ["sv", "sv"],
     ["en", "en"],
     ["sv-SE", "sv"],
+    ["ru", "ru"],
+    ["ru-RU", "ru"],
     ["EN-GB", "en"],
     ["  sv  ", "sv"],
   ])("resolves the language tag %s to %s", (input, expected) => {
@@ -41,6 +43,14 @@ describe("I18nService", () => {
       expect(service.resolveLocale(input)).toBe("sv");
     },
   );
+
+  it("renders Russian translations and falls back to English for untranslated keys", () => {
+    const russian = service.translatorFor("ru");
+    expect(russian("welcome.tagline")).toBe("Товарищество владеет своими данными");
+    expect(russian("settings.housingCooperative.organizationNumberHint")).toBe(
+      service.translatorFor("en")("settings.housingCooperative.organizationNumberHint"),
+    );
+  });
 
   it("merges plugin resources under a namespace of their own", () => {
     service.addPluginResources("occupancy-summary", {

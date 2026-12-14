@@ -165,6 +165,7 @@ export function ProfilePanel({
             <option value="en">
               {t("settings.housingCooperative.locale.en")}
             </option>
+            <option value="ru">Русский</option>
           </select>
         </label>
 

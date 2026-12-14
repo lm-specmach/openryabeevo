@@ -1,0 +1,2219 @@
+{
+  "welcome": {
+    "tagline": "Товарищество владеет своими данными"
+  },
+  "email": {
+    "invitation": {
+      "heading": "Активировать учётную запись"
+    },
+    "magicLink": {
+      "heading": "Войти",
+      "action": "Войти"
+    },
+    "boardMoveOutReminder": {
+      "action": "Открыть адресную книгу"
+    },
+    "brokerUpdateRequestAccessReport": {
+      "receivedAt": "Отправлено",
+      "name": "Название",
+      "apartment": "Помещение",
+      "note": "Примечание"
+    },
+    "news": {
+      "action": "Прочитать новость"
+    },
+    "bookingConfirmation": {
+      "action": "Открыть бронирования"
+    },
+    "bookingCancellation": {
+      "action": "Открыть бронирования"
+    }
+  },
+  "theme": {
+    "mode": {
+      "label": "Оформление",
+      "light": "Светлая",
+      "dark": "Тёмная"
+    }
+  },
+  "legend": {
+    "info": "Информация"
+  },
+  "register": {
+    "heading": "Адресная книга",
+    "column": {
+      "name": "Название",
+      "role": "Роль",
+      "contact": "Контакты",
+      "movedIn": "Заселился",
+      "movedOut": "Выехал"
+    },
+    "house": {
+      "label": "Адрес"
+    },
+    "filter": {
+      "all": "Все",
+      "members": "Члены товарищества",
+      "residents": "Жильцы",
+      "board": "Правление",
+      "movedOut": "Выехал"
+    },
+    "sign": {
+      "chair": "Председатель",
+      "boardMember": "Член правления",
+      "deputyBoardMember": "Заместитель члена правления",
+      "member": "Член товарищества",
+      "resident": "Жилец",
+      "movedOut": "Выехал"
+    },
+    "stats": {
+      "apartments": "Помещения",
+      "members": "Члены товарищества"
+    },
+    "pagination": {
+      "previous": "Предыдущий",
+      "next": "Далее"
+    },
+    "purge": {
+      "label": "Очищено"
+    },
+    "contact": {
+      "masked": "Скрыто"
+    },
+    "loading": "Загрузка реестра",
+    "error": {
+      "retry": "Повторить попытку"
+    },
+    "actions": {
+      "addPerson": "Добавить человека"
+    },
+    "person": {
+      "close": "Закрыть",
+      "postalAddress": "Почтовый адрес",
+      "alternativeAddress": "Альтернативный адрес",
+      "email": "Адрес электронной почты",
+      "phone": "Номер телефона",
+      "personalIdentityNumber": "Персональный идентификационный номер",
+      "notOnFile": "Нет данных",
+      "residencies": "Проживание",
+      "boardPositions": "Выборные должности",
+      "systemRoles": "Системные роли",
+      "account": "Учётная запись",
+      "accountActive": "Активно",
+      "protectedFlag": "Защищённые персональные данные",
+      "systemRole": {
+        "admin": "Администратор",
+        "propertyManager": "Управляющий недвижимостью"
+      },
+      "ended": "Завершено",
+      "electedOn": "Избран",
+      "endedOn": "Завершено",
+      "publicationConsent": "Согласие на публикацию",
+      "consentScope": {
+        "photo": "Фотографии"
+      },
+      "consentGrantedOn": "Предоставлено",
+      "consentWithdrawnOn": "Отозвано",
+      "consentWorking": "Сохранение",
+      "roles": {
+        "position": "Должность",
+        "electWorking": "Сохранение",
+        "endTermWorking": "Сохранение",
+        "systemHeading": "Системные роли",
+        "revoke": "Отозвать",
+        "systemWorking": "Сохранение"
+      },
+      "pluginAccess": {
+        "heading": "Доступ к плагину",
+        "plugin": "Плагин",
+        "working": "Сохранение"
+      },
+      "legalHold": {
+        "title": "Обязательное сохранение данных",
+        "reason": "Причина",
+        "releasedOn": "Освобождено",
+        "place": "Установить обязательное сохранение данных",
+        "release": "Снять ограничение на удаление данных",
+        "working": "Сохранение"
+      },
+      "report": {
+        "title": "Отчёт о персональных данных субъекта",
+        "heading": "Отчёт о персональных данных субъекта",
+        "print": "Печать",
+        "extendedLabel": "Продлено",
+        "organizationNumber": "Регистрационный номер организации",
+        "nothing": "Ничего не зарегистрировано",
+        "section": {
+          "residencies": "Проживание",
+          "boardPositions": "Выборные должности",
+          "systemRoles": "Системные роли",
+          "pluginAccesses": "Доступ к плагину",
+          "account": "Учётная запись",
+          "connectedApps": "Подключённые приложения",
+          "transfers": "Предоставление и передача прав",
+          "terminations": "Прекращение прав",
+          "consents": "Согласие на публикацию",
+          "legalHolds": "Обязательное сохранение данных",
+          "issues": "Обращения",
+          "bookings": "Бронирования",
+          "motions": "Предложения",
+          "subletApplications": "Заявки на субаренду",
+          "keyOrders": "Заказы ключей",
+          "eventSignups": "Регистрация на мероприятия",
+          "memberCharges": "Начисления",
+          "proxyAuthorisations": "Доверенности",
+          "retention": "Срок хранения",
+          "transferReversals": "Отмена передачи прав"
+        },
+        "field": {
+          "name": "Название",
+          "postalAddress": "Почтовый адрес",
+          "alternativeAddress": "Альтернативный адрес",
+          "email": "Адрес электронной почты",
+          "phone": "Номер телефона",
+          "personalIdentityNumber": "Персональный идентификационный номер",
+          "protectedPersonalData": "Защищённые персональные данные",
+          "preferredLocale": "Язык",
+          "apartment": "Помещение",
+          "role": "Роль",
+          "movedIn": "Заселился",
+          "movedOut": "Выехал",
+          "purgeOn": "Очищено",
+          "position": "Должность",
+          "elected": "Избран",
+          "ended": "Завершено",
+          "event": "Мероприятие",
+          "date": "Дата",
+          "note": "Примечание",
+          "transferKind": "Вид",
+          "price": "Цена",
+          "agreementReference": "Реквизиты договора",
+          "terminationKind": "Основание",
+          "tookEffectOn": "Прекращено",
+          "terminationReference": "Ссылка",
+          "triggeredOn": "Срок начал течь",
+          "dueOn": "Ответить до",
+          "granted": "Предоставлено",
+          "withdrawn": "Отозвано",
+          "reason": "Причина",
+          "released": "Освобождено",
+          "type": "Тип",
+          "status": "Статус",
+          "location": "Местоположение",
+          "description": "Описание",
+          "photographs": "Фотографии",
+          "documentTitle": "Заголовок",
+          "binder": "Раздел архива",
+          "entryKind": "Вид",
+          "filed": "Зарегистрировано",
+          "eventTitle": "Мероприятие",
+          "calledOff": "Отменено",
+          "resource": "Ресурс",
+          "starts": "Начало",
+          "ends": "Окончание",
+          "subject": "Тема",
+          "message": "Сообщение",
+          "newsItem": "Новость",
+          "comment": "Комментарий",
+          "post": "Публикация",
+          "liked": "Отмечено",
+          "reported": "Дата обращения",
+          "answered": "Отвечено",
+          "outcome": "Результат",
+          "action": "Действие",
+          "at": "Когда",
+          "twoFactor": "Приложение-аутентификатор",
+          "onLegalHold": "Обязательное сохранение данных",
+          "amount": "Сумма",
+          "motionTitle": "Предложение",
+          "submitted": "Подано",
+          "closed": "Закрыто",
+          "meeting": "Собрание",
+          "proxyGround": "Основание",
+          "decision": "Решение",
+          "closedAt": "Закрыто",
+          "attachments": "Вложения",
+          "chargedTo": "Начислено",
+          "vat": "НДС",
+          "feeKind": "Взнос",
+          "paymentReference": "Назначение платежа",
+          "sent": "Отправлено",
+          "accepted": "Принято",
+          "plugin": "Плагин",
+          "conversation": "Сообщения"
+        },
+        "workOrder": {
+          "delivery": {
+            "SENT": "Отправлено"
+          }
+        },
+        "feed": {
+          "board": "Правление"
+        },
+        "channel": {
+          "SUPPORT": "Доступ службы поддержки"
+        },
+        "transferKind": {
+          "TRANSFER": "Передача"
+        },
+        "reportKind": {
+          "TRANSFER": "Передача"
+        },
+        "yes": "Да",
+        "no": "Нет",
+        "chargeBasis": {
+          "person": "Вы"
+        },
+        "deliveryChannel": {
+          "EMAIL": "Электронная почта"
+        },
+        "weighing": {
+          "part": {
+            "DESCRIPTION": "Описание",
+            "LOCATION": "Местоположение"
+          },
+          "saving": "Сохранение…",
+          "close": "Закрыть"
+        }
+      },
+      "requests": {
+        "decision": {
+          "REFUSED": "Отказано"
+        },
+        "close": "Закрыть",
+        "extendCancel": "Отмена",
+        "extendedLabel": "Продлено",
+        "closeCancel": "Отмена",
+        "save": "Сохранить",
+        "saving": "Сохранение…",
+        "decisionLabel": "Решение",
+        "dueOn": "Ответить до",
+        "state": {
+          "refused": "Отказано",
+          "closed": "Закрыто"
+        },
+        "waitingOn": {
+          "domain": {
+            "bookings": "Бронирования",
+            "eventSignups": "Регистрация на мероприятия",
+            "keyOrders": "Заказы ключей",
+            "motions": "Предложения",
+            "subletApplications": "Заявки на субаренду"
+          }
+        }
+      }
+    },
+    "addPerson": {
+      "heading": "Добавить человека",
+      "firstName": "Имя",
+      "lastName": "Фамилия",
+      "email": "Адрес электронной почты",
+      "phone": "Номер телефона",
+      "postalCode": "Почтовый индекс",
+      "postalCity": "Город",
+      "protectedPersonalData": "Защищённые персональные данные",
+      "cancel": "Отмена"
+    },
+    "apartment": {
+      "headingLabel": "Помещение",
+      "participationShare": "Доля участия",
+      "noParticipationShare": "Не зарегистрировано"
+    },
+    "noValue": {
+      "value": "Не зарегистрировано"
+    }
+  },
+  "person": {
+    "protectedPersonalData": "Защищённые персональные данные"
+  },
+  "nav": {
+    "overview": "Обзор",
+    "addressBook": "Адресная книга",
+    "primary": "Главная навигация",
+    "signOut": "Выйти",
+    "settings": "Ваши настройки",
+    "account": "Ваша учётная запись",
+    "menu": "Меню",
+    "sections": {
+      "association": "Товарищество",
+      "building": "Здание",
+      "board": "Правление",
+      "settings": "Настройки"
+    },
+    "boardGroups": {
+      "queues": "Очереди",
+      "register": "Реестр",
+      "publish": "Опубликовать",
+      "money": "Финансы",
+      "dataProtection": "Защита персональных данных",
+      "settings": "Настройки"
+    }
+  },
+  "overview": {
+    "title": "Обзор",
+    "loadFailed": "Не удалось загрузить обзор.",
+    "nothingOffered": "Для вашей учётной записи на этой странице нет доступных данных.",
+    "waiting": {
+      "title": "Ожидают ответа товарищества",
+      "empty": "Нет отправленных запросов, ожидающих ответа.",
+      "loadFailed": "Не удалось загрузить запросы, ожидающие ответа.",
+      "kind": {
+        "issue": "Обращение",
+        "motion": "Предложение",
+        "sublet": "Субаренда",
+        "keyOrder": "Заказ ключа"
+      }
+    },
+    "bookings": {
+      "title": "Ваши предстоящие бронирования",
+      "description": "Ваши незавершённые бронирования в порядке ближайшей даты.",
+      "empty": "У вас нет предстоящих бронирований.",
+      "loadFailed": "Не удалось загрузить ваши бронирования.",
+      "more": "Перейти к бронированиям"
+    },
+    "events": {
+      "title": "Ближайшие мероприятия",
+      "description": "Ближайшие даты в календаре товарищества.",
+      "empty": "Предстоящих мероприятий нет.",
+      "loadFailed": "Не удалось загрузить мероприятия.",
+      "more": "Перейти к мероприятиям"
+    },
+    "news": {
+      "title": "Последние новости",
+      "description": "Последние новости правления.",
+      "empty": "Товарищество пока не опубликовало новостей.",
+      "loadFailed": "Не удалось загрузить новости.",
+      "more": "Перейти к новостям"
+    },
+    "board": {
+      "none": "Нет ожидающих задач",
+      "failed": "Не удалось подсчитать ожидающие задачи.",
+      "waiting_one": "{{count}} задача ожидает обработки",
+      "waiting_few": "{{count}} задачи ожидают обработки",
+      "waiting_many": "{{count}} задач ожидают обработки",
+      "waiting_other": "{{count}} задачи ожидают обработки",
+      "atLeast_one": "Не менее {{count}} задачи",
+      "atLeast_few": "Не менее {{count}} задач",
+      "atLeast_many": "Не менее {{count}} задач",
+      "atLeast_other": "Не менее {{count}} задачи"
+    }
+  },
+  "signIn": {
+    "heading": "Войти",
+    "intro": "Войдите, чтобы получить доступ к реестру, документам и новостям товарищества.",
+    "email": "Адрес электронной почты",
+    "password": "Пароль",
+    "submit": "Войти",
+    "passkey": "Войти с помощью ключа доступа",
+    "magicLink": "Отправить ссылку для входа по электронной почте",
+    "linkSent": "Если с этим адресом связана учётная запись, ссылка для входа будет отправлена. Она действительна 15 минут.",
+    "secondFactorRequired": "Введите код из приложения-аутентификатора, чтобы завершить вход.",
+    "code": "Одноразовый код",
+    "verify": "Завершить вход",
+    "working": "Выполняется вход…",
+    "errors": {
+      "invalidCredentials": "Не удалось войти. Проверьте адрес и пароль и повторите попытку.",
+      "invalidCode": "Неверный код. Проверьте приложение-аутентификатор и повторите попытку.",
+      "secondFactorExpired": "Время ожидания истекло. Введите адрес электронной почты и пароль заново.",
+      "passkeyCancelled": "Вход с ключом доступа не выполнен. Повторите попытку или используйте пароль.",
+      "unknown": "Не удалось выполнить вход. Повторите попытку."
+    },
+    "requestAccount": "Запросить учётную запись"
+  },
+  "app": {
+    "loading": "Загрузка",
+    "retry": "Повторить попытку",
+    "housingCooperative": "Товарищество собственников",
+    "tooManyRequests": "Слишком много попыток за последнюю минуту. Подождите и повторите попытку."
+  },
+  "setup": {
+    "title": "Настройка Open BRF",
+    "progressLabel": "Шаг {{current}} из {{total}}",
+    "back": "Назад",
+    "skip": "Пропустить пока",
+    "next": "Продолжить",
+    "finish": "Завершить настройку",
+    "working": "Сохранение…",
+    "step": {
+      "administrator": "Администратор",
+      "housingCooperative": "Товарищество собственников",
+      "addresses": "Адреса",
+      "apartments": "Помещения",
+      "smtp": "Электронная почта",
+      "branding": "Оформление",
+      "done": "Завершено"
+    },
+    "closed": {
+      "title": "Настройка уже завершена",
+      "signIn": "Перейти ко входу"
+    },
+    "administrator": {
+      "title": "Учётная запись администратора",
+      "firstName": "Имя",
+      "lastName": "Фамилия",
+      "email": "Адрес электронной почты",
+      "password": "Пароль",
+      "submit": "Создать учётную запись",
+      "claim": {
+        "label": "Код настройки",
+        "fromLink": "Вы используете ссылку настройки."
+      },
+      "errors": {
+        "invalidEmail": "Не удалось распознать адрес электронной почты. Проверьте его и повторите попытку.",
+        "weakPassword": "Пароль должен содержать не менее 12 символов.",
+        "unknown": "Не удалось создать учётную запись. Повторите попытку."
+      },
+      "signInPrompt": "Учётная запись создана. Войдите, чтобы продолжить настройку."
+    },
+    "done": {
+      "title": "Товарищество настроено",
+      "skippedNotice": "Пропущено: {{steps}}. Завершить настройку можно позже в разделе «Настройки»."
+    },
+    "resume": {
+      "open": "Продолжить настройку"
+    }
+  },
+  "settings": {
+    "title": "Ваши настройки",
+    "intro": "Настройки учётной записи: ваши данные, язык и способы входа.",
+    "boardTitle": "Настройки товарищества",
+    "save": "Сохранить",
+    "saving": "Сохранение…",
+    "saved": "Сохранено",
+    "loading": "Загрузка настроек",
+    "readOnlyNotice": "Вы можете просматривать эти настройки, но не изменять их.",
+    "sections": {
+      "label": "Разделы настроек",
+      "account": "Моя учётная запись",
+      "association": "Товарищество собственников",
+      "appearance": "Оформление",
+      "communication": "Электронная почта и SMS",
+      "accountRequests": "Запросы учётных записей и обратная связь",
+      "issuesBookings": "Обращения и бронирования",
+      "meetings": "Общее собрание",
+      "dataProtection": "Защита данных и финансы",
+      "support": "Доступ службы поддержки"
+    },
+    "errors": {
+      "unknown": "Не удалось сохранить. Повторите попытку.",
+      "loadFailed": "Не удалось загрузить настройки.",
+      "forbidden": "У вашей учётной записи нет права на изменение.",
+      "housingCooperativeMissing": "Сначала укажите название товарищества, чтобы настроить остальные параметры."
+    },
+    "housingCooperative": {
+      "title": "Товарищество",
+      "description": "Название отображается в панели управления, письмах и выписках из реестра.",
+      "name": "Название",
+      "namePlaceholder": "Пример товарищества",
+      "organizationNumber": "Регистрационный номер организации",
+      "defaultLocale": "Язык по умолчанию",
+      "locale": {
+        "sv": "Шведский",
+        "en": "Английский"
+      }
+    },
+    "addresses": {
+      "title": "Адреса",
+      "street": "Улица",
+      "number": "Номер",
+      "postalCode": "Почтовый индекс",
+      "city": "Город",
+      "add": "Добавить адрес",
+      "none": "Адресов пока нет.",
+      "remove": "Удалить",
+      "removeLabel": "Удалить {{address}}",
+      "apartmentCount": "Помещений: {{count}}"
+    },
+    "apartments": {
+      "title": "Помещения",
+      "selectAddress": "Адрес",
+      "generator": {
+        "title": "Сформировать таблицу",
+        "lowestFloor": "Нижний этаж",
+        "floorCount": "Количество этажей",
+        "apartmentsPerFloor": "Помещений на этаже",
+        "generate": "Сформировать"
+      },
+      "table": {
+        "number": "Номер помещения",
+        "floor": "Этаж",
+        "action": "Действие"
+      },
+      "addRow": "Добавить строку",
+      "removeRow": "Удалить строку",
+      "removeApartment": "Удалить помещение {{number}}",
+      "commit": "Сохранить помещения",
+      "committed": "Добавлено: {{created}}. Уже зарегистрировано: {{skipped}}.",
+      "draftEmpty": "Пока нечего сохранять. Сформируйте таблицу или добавьте строку.",
+      "registered": "Зарегистрированные помещения",
+      "none": "По этому адресу пока нет помещений.",
+      "loadFailed": "Не удалось загрузить помещения по этому адресу."
+    },
+    "branding": {
+      "title": "Оформление"
+    },
+    "smtp": {
+      "title": "Электронная почта",
+      "password": "Пароль",
+      "sending": "Отправка…"
+    },
+    "sms": {
+      "driverNone": "Нет",
+      "sending": "Отправка…"
+    },
+    "retention": {
+      "title": "Срок хранения"
+    },
+    "profile": {
+      "name": "Название"
+    },
+    "security": {
+      "password": {
+        "title": "Пароль"
+      },
+      "totp": {
+        "title": "Приложение-аутентификатор"
+      },
+      "passkeys": {
+        "remove": "Удалить"
+      }
+    },
+    "notice": {
+      "ok": "Завершено",
+      "warn": "Примечание",
+      "info": "Информация"
+    },
+    "signupQueue": {
+      "requestedOn": "Получено",
+      "apartmentRequired": "Выберите помещение",
+      "apartmentsLoadFailed": "Не удалось загрузить помещения по этому адресу.",
+      "approve": "Одобрить",
+      "reject": "Отклонить"
+    },
+    "issueTypes": {
+      "name": "Название",
+      "adding": "Добавление…",
+      "save": "Сохранить",
+      "saving": "Сохранение…",
+      "remove": "Удалить",
+      "removeNamed": "Удалить {{name}}",
+      "removing": "Удаление…",
+      "statuses": {
+        "label": "Название",
+        "adding": "Добавление…"
+      }
+    },
+    "contractors": {
+      "title": "Подрядчики",
+      "name": "Название",
+      "email": "Адрес электронной почты",
+      "save": "Сохранить",
+      "remove": "Удалить",
+      "removeNamed": "Удалить {{name}}",
+      "keep": "Оставить"
+    },
+    "issueSavedReplies": {
+      "titleLabel": "Название",
+      "bodyLabel": "Текст",
+      "add": "Добавить",
+      "save": "Сохранить",
+      "saving": "Сохранение…",
+      "remove": "Удалить"
+    },
+    "contactInbox": {
+      "receivedOn": "Получено",
+      "saving": "Сохранение…",
+      "delete": "Удалить",
+      "loadingMore": "Загрузка…"
+    },
+    "brokerUpdateRequests": {
+      "title": "Запросы риелторов на обновление сведений",
+      "openHeading": "Открыто",
+      "answeredHeading": "Отвечено",
+      "apartment": "Помещение",
+      "receivedOn": "Получено",
+      "answeredOn": "Отвечено",
+      "accessReport": {
+        "sending": "Отправка…"
+      }
+    },
+    "bookableResources": {
+      "adding": "Добавление…",
+      "save": "Сохранить",
+      "withdrawCancel": "Оставить"
+    },
+    "motionDeadline": {
+      "month": "Месяц",
+      "day": "День"
+    },
+    "dataProtectionContacts": {
+      "postalAddress": "Почтовый адрес"
+    },
+    "supportAccess": {
+      "title": "Доступ службы поддержки",
+      "reasonLabel": "Причина",
+      "earlier": "Ранее",
+      "state": {
+        "open": "Открыто",
+        "closed": "Закрыто",
+        "ended": "Завершено"
+      }
+    },
+    "responsibilityGuide": {
+      "remove": "Удалить",
+      "saving": "Сохранение…"
+    },
+    "issuePlaces": {
+      "nameLabel": "Название",
+      "save": "Сохранить",
+      "remove": "Удалить",
+      "removeNamed": "Удалить {{name}}",
+      "add": "Добавить"
+    }
+  },
+  "form": {
+    "errors": {
+      "unknown": "Не удалось сохранить. Повторите попытку.",
+      "forbidden": "У вашей учётной записи нет права на изменение."
+    }
+  },
+  "plugins": {
+    "navLabel": "Плагины",
+    "title": "Плагины",
+    "errors": {
+      "unknown": "Не удалось выполнить действие. Повторите попытку."
+    },
+    "installed": {
+      "personalData": "Персональные данные",
+      "settings": "Настройки",
+      "remove": "Удалить",
+      "removeCancel": "Сохранить"
+    },
+    "catalog": {
+      "install": "Установить"
+    },
+    "consent": {
+      "confirm": "Установить",
+      "cancel": "Отмена"
+    },
+    "personalData": {
+      "name": "Название",
+      "email": "Адрес электронной почты",
+      "personalIdentityNumber": "Персональный идентификационный номер"
+    },
+    "callers": {
+      "withdrawn": "Отозвано",
+      "withdraw": "Отозвать"
+    },
+    "settings": {
+      "save": "Сохранить",
+      "saving": "Сохранение…",
+      "saved": "Сохранено",
+      "choose": "Выберите…"
+    },
+    "actions": {
+      "title": "Действия",
+      "surface": {
+        "mcp": "Подключённые приложения"
+      }
+    }
+  },
+  "licences": {
+    "list": {
+      "remove": "Удалить",
+      "removeCancel": "Сохранить"
+    },
+    "enter": {
+      "choose": "Выбрать файл",
+      "chosen": "Выбрано: {{fileName}}"
+    }
+  },
+  "media": {
+    "upload": {
+      "choose": "Выбрать файл",
+      "replace": "Выбрать другой файл",
+      "remove": "Удалить",
+      "uploading": "Загрузка…",
+      "errors": {
+        "tooLarge": "Размер файла превышает допустимый.",
+        "empty": "Этот файл пуст.",
+        "noFile": "Файл не выбран."
+      }
+    }
+  },
+  "themeCatalog": {
+    "title": "Темы",
+    "panel": {
+      "title": "Темы"
+    },
+    "installed": {
+      "active": "Активно",
+      "preview": "Предпросмотр",
+      "remove": "Удалить"
+    },
+    "catalog": {
+      "install": "Установить"
+    },
+    "composer": {
+      "editLink": "Редактировать",
+      "nameLabel": "Название",
+      "descriptionLabel": "Описание",
+      "modeLight": "Светлая",
+      "modeDark": "Тёмная",
+      "groups": {
+        "text": "Текст"
+      },
+      "saving": "Сохранение…"
+    }
+  },
+  "registers": {
+    "nav": {
+      "memberRegister": "Реестр членов товарищества",
+      "apartmentRegister": "Реестр помещений"
+    },
+    "common": {
+      "print": "Печать",
+      "loading": "Загрузка реестра",
+      "retry": "Повторить попытку",
+      "organizationNumber": "Регистрационный номер организации",
+      "notRecorded": "Не зарегистрировано"
+    },
+    "member": {
+      "heading": "Реестр членов товарищества",
+      "scope": {
+        "label": "Показать"
+      },
+      "column": {
+        "name": "Название",
+        "postalAddress": "Почтовый адрес",
+        "apartment": "Помещение"
+      },
+      "alternativeAddress": "Альтернативный адрес"
+    },
+    "apartment": {
+      "heading": "Реестр помещений",
+      "column": {
+        "designation": "Помещение",
+        "personalIdentityNumber": "Персональный идентификационный номер",
+        "participationShare": "Доля участия"
+      },
+      "protectedHolder": "Защищённые персональные данные",
+      "identity": {
+        "masked": "Скрыто",
+        "notOnFile": "Нет данных"
+      },
+      "liens": {
+        "releasedOn": "Освобождено",
+        "amount": "Сумма",
+        "cancel": "Отмена"
+      },
+      "transfers": {
+        "heading": "Предоставление и передача прав",
+        "transferredOn": "Дата",
+        "from": "От",
+        "to": "До",
+        "price": "Цена"
+      },
+      "terminations": {
+        "heading": "Прекращение прав",
+        "kindLabel": "Основание",
+        "tookEffectOn": "Прекращено",
+        "reference": "Ссылка",
+        "cancel": "Отмена"
+      },
+      "designation": {
+        "label": "Обозначение объекта недвижимости",
+        "submit": "Зафиксировать",
+        "cancel": "Отмена"
+      },
+      "shares": {
+        "cancel": "Отмена",
+        "column": {
+          "apartment": "Помещение"
+        }
+      },
+      "particulars": {
+        "cancel": "Отмена",
+        "column": {
+          "apartment": "Помещение"
+        }
+      },
+      "reversals": {
+        "heading": "Отмена передачи прав",
+        "reference": "Ссылка",
+        "cancel": "Отмена"
+      },
+      "landTenure": {
+        "label": "Земельный участок",
+        "unrecorded": "Не зарегистрировано",
+        "submit": "Зафиксировать",
+        "cancel": "Отмена"
+      }
+    },
+    "reports": {
+      "group": {
+        "reported": "Дата обращения"
+      },
+      "column": {
+        "apartment": "Помещение",
+        "event": "Мероприятие",
+        "triggeredOn": "Срок начал течь",
+        "reportedOn": "Дата обращения"
+      },
+      "event": {
+        "TRANSFER": "Передача"
+      },
+      "state": {
+        "reported": "Дата обращения"
+      },
+      "record": {
+        "submit": "Зафиксировать",
+        "cancel": "Отмена"
+      },
+      "supply": {
+        "recordType": {
+          "ASSOCIATION": "Товарищество",
+          "APARTMENT": "Помещение"
+        }
+      }
+    }
+  },
+  "moves": {
+    "cancel": "Отмена",
+    "in": {
+      "apartment": "Помещение",
+      "role": "Роль",
+      "movedInOn": "Дата заселения",
+      "apartmentsFailed": "Не удалось загрузить помещения по этому адресу."
+    },
+    "out": {
+      "heading": "Выезд",
+      "submit": "Выезд",
+      "action": "Выезд"
+    },
+    "transfer": {
+      "price": "Цена",
+      "agreementReference": "Реквизиты договора"
+    },
+    "errors": {
+      "unknown": "Не удалось сохранить. Повторите попытку."
+    }
+  },
+  "import": {
+    "navLabel": "Импорт",
+    "step": {
+      "upload": "Файл",
+      "preview": "Предпросмотр",
+      "apply": "Импорт"
+    },
+    "upload": {
+      "file": "Выбрать файл"
+    },
+    "unchanged": {
+      "another": "Выбрать другой файл"
+    },
+    "proposals": {
+      "reject": "Отклонить",
+      "rejectKeep": "Сохранить",
+      "state": {
+        "pending": "Ожидание",
+        "rejected": "Отклонено"
+      }
+    },
+    "mapping": {
+      "defaultRole": "Роль",
+      "defaultMovedInOn": "Дата заселения",
+      "back": "Выбрать другой файл"
+    },
+    "field": {
+      "addressLabel": "Адрес",
+      "apartmentNumber": "Номер помещения",
+      "firstName": "Имя",
+      "lastName": "Фамилия",
+      "role": "Роль",
+      "email": "Адрес электронной почты",
+      "phone": "Номер телефона",
+      "personalIdentityNumber": "Персональный идентификационный номер",
+      "postalStreet": "Почтовый адрес",
+      "postalCode": "Почтовый индекс",
+      "postalCity": "Город",
+      "movedInOn": "Дата заселения"
+    },
+    "preview": {
+      "outcome": "Результат",
+      "name": "Название",
+      "apartment": "Помещение",
+      "role": "Роль"
+    },
+    "outcome": {
+      "create": "Новое",
+      "update": "Обновить"
+    },
+    "matchedBy": {
+      "personalIdentityNumber": "Персональный идентификационный номер",
+      "email": "Адрес электронной почты"
+    },
+    "result": {
+      "toAddressBook": "Открыть адресную книгу"
+    },
+    "template": {
+      "column": {
+        "addressLabel": "Адрес",
+        "apartmentNumber": "Номер помещения",
+        "firstName": "Имя",
+        "lastName": "Фамилия",
+        "role": "Роль",
+        "email": "Адрес электронной почты",
+        "phone": "Номер телефона",
+        "personalIdentityNumber": "Персональный идентификационный номер",
+        "postalStreet": "Почтовый адрес",
+        "postalCode": "Почтовый индекс",
+        "postalCity": "Город"
+      }
+    }
+  },
+  "site": {
+    "signIn": "Войти",
+    "seed": {
+      "about": {
+        "title": "О нас"
+      },
+      "board": {
+        "title": "Правление"
+      },
+      "documents": {
+        "title": "Документы"
+      },
+      "contact": {
+        "title": "Контакты"
+      }
+    },
+    "contactForm": {
+      "name": "Ваше имя (необязательно)"
+    },
+    "issueForm": {
+      "name": "Ваше имя (необязательно)",
+      "submit": "Отправить обращение"
+    },
+    "documents": {
+      "heading": "Документы",
+      "kilobytes": "{{size}} КБ",
+      "megabytes": "{{size}} МБ"
+    },
+    "roster": {
+      "heading": "Правление",
+      "positions": {
+        "CHAIR": "Председатель",
+        "BOARD_MEMBER": "Член правления",
+        "DEPUTY_BOARD_MEMBER": "Заместитель члена правления"
+      }
+    },
+    "calendar": {
+      "title": "Календарь",
+      "wholeCalendar": "Общий календарь",
+      "cancelled": "Отменено"
+    },
+    "broker": {
+      "groups": {
+        "fees": "Взносы"
+      },
+      "labels": {
+        "association": "Товарищество",
+        "organizationNumber": "Регистрационный номер организации",
+        "apartmentCount": "Помещения",
+        "propertyDesignation": "Обозначение объекта недвижимости",
+        "land": "Земельный участок"
+      },
+      "values": {
+        "legalPersonsAccepted": "Принято"
+      }
+    },
+    "brokerUpdateRequest": {
+      "name": "Ваше имя (необязательно)"
+    },
+    "controllerContact": {
+      "name": "Товарищество",
+      "organizationNumber": "Регистрационный номер организации",
+      "postalAddress": "Почтовый адрес",
+      "contactEmail": "Электронная почта",
+      "officer": "Ответственный за защиту персональных данных"
+    },
+    "builtInPages": {
+      "news": "Новости",
+      "calendar": "Календарь",
+      "requestAccount": "Запросить учётную запись"
+    },
+    "issueLink": {
+      "type": "Тип",
+      "status": "Статус",
+      "received": "Зарегистрировано",
+      "meaning": {
+        "NEW": "Получено",
+        "IN_PROGRESS": "В работе",
+        "WAITING": "Ожидание",
+        "DONE": "Закрыто"
+      },
+      "conversation": "Сообщения",
+      "signature": {
+        "BOARD": "Правление"
+      },
+      "you": "Вы",
+      "send": "Отправить"
+    },
+    "workOrderLink": {
+      "title": "Наряд",
+      "to": "До",
+      "sent": "Отправлено",
+      "stateAccepted": "Принято",
+      "photo": "Добавить фотографию"
+    }
+  },
+  "signup": {
+    "title": "Запросить учётную запись",
+    "firstName": "Имя",
+    "lastName": "Фамилия",
+    "email": "Адрес электронной почты",
+    "address": "Адрес",
+    "apartmentNumber": "Номер помещения",
+    "working": "Отправка…"
+  },
+  "activate": {
+    "heading": "Активировать учётную запись",
+    "password": "Пароль",
+    "signInInstead": "Перейти ко входу"
+  },
+  "issues": {
+    "number": "Обращение № {{number}}",
+    "navLabel": "Обращения",
+    "title": "Обращения",
+    "intro": "Сообщите о проблеме с имуществом и отслеживайте ход её решения.",
+    "loading": "Загрузка обращений…",
+    "loadFailed": "Не удалось загрузить обращения.",
+    "status": {
+      "NEW": "Новое",
+      "IN_PROGRESS": "В работе",
+      "WAITING": "Ожидание",
+      "DONE": "Завершено"
+    },
+    "waitingReason": {
+      "REPORTER": "Заявитель",
+      "CONTRACTOR": "Подрядчик",
+      "PARTS": "Запчасти",
+      "DECISION": "Решение"
+    },
+    "outcome": {
+      "FIXED": "Устранено",
+      "TENANT_OWNER_RESPONSIBILITY": "Ответственность собственника",
+      "NO_FAULT": "Неисправность не обнаружена",
+      "REFERRED": "Перенаправлено",
+      "DUPLICATE": "Дубликат"
+    },
+    "reporters": {
+      "PUBLIC": "Форма на сайте",
+      "RESIDENTS": "Жильцы",
+      "HANDLERS": "Только ответственные исполнители"
+    },
+    "seededTypes": {
+      "waterLeak": "Протечка воды",
+      "heatingAndVentilation": "Отопление и вентиляция",
+      "electricityAndLighting": "Электроснабжение и освещение",
+      "lift": "Лифт",
+      "laundryRoom": "Прачечная",
+      "doorsAndLocks": "Двери и замки",
+      "outdoorAreas": "Территория",
+      "pests": "Вредители",
+      "other": "Прочее",
+      "insurance": "Страхование",
+      "disturbances": "Нарушения порядка"
+    },
+    "seededSavedReplies": {
+      "received": {
+        "title": "Ваше обращение получено"
+      }
+    },
+    "report": {
+      "title": "Подать обращение",
+      "type": "Тема обращения",
+      "typePlaceholder": "Выберите тип",
+      "apartment": "Помещение",
+      "apartmentNone": "Вне помещения",
+      "location": "Место в здании",
+      "descriptionLabel": "Что произошло",
+      "submit": "Отправить обращение",
+      "submitting": "Отправка…",
+      "submitted": "Обращение отправлено и поставлено в очередь.",
+      "errors": {
+        "apartmentNotFound": "Это помещение вам не принадлежит. Выберите другое.",
+        "unknown": "Не удалось отправить обращение. Повторите попытку."
+      },
+      "followUp": "Это обращение продолжает ваше предыдущее обращение по теме «{{type}}».",
+      "followUpCancel": "Создать отдельное обращение",
+      "place": "Общая территория",
+      "placeNone": "Не указано"
+    },
+    "photos": {
+      "title": "Фотографии",
+      "add": "Добавить фотографию",
+      "adding": "Загрузка…",
+      "none": "Фотографий нет.",
+      "limit": "Достигнуто максимальное число фотографий в обращении.",
+      "alt": "Фотография к обращению: {{name}}",
+      "remove": "Удалить"
+    },
+    "mine": {
+      "title": "Ваши обращения",
+      "empty": "Вы ещё не подавали обращений.",
+      "reportedOn": "Дата обращения",
+      "apartment": "Помещение"
+    },
+    "queue": {
+      "reporterUnknown": "Больше не числится в реестре.",
+      "status": "Статус",
+      "outcome": "Результат",
+      "choose": "Выберите…",
+      "saving": "Сохранение…",
+      "errors": {
+        "unknown": "Не удалось изменить обращение. Повторите попытку."
+      },
+      "legalHold": "Обязательное сохранение данных",
+      "assignee": "Ответственный",
+      "targetDate": "Срок выполнения",
+      "overdue": "Просрочено"
+    },
+    "errors": {
+      "unknown": "Не удалось выполнить действие. Повторите попытку."
+    },
+    "priority": {
+      "URGENT": "Срочно",
+      "NORMAL": "Обычный",
+      "LOW": "Низкий"
+    },
+    "handler": {
+      "protected": "Имя скрыто (защита персональных данных)"
+    },
+    "handling": {
+      "assignee": "Ответственный",
+      "unassigned": "Без ответственного",
+      "priority": "Приоритет",
+      "targetDate": "Срок выполнения",
+      "save": "Сохранить",
+      "saving": "Сохранение…",
+      "errors": {
+        "issueNotFound": "Обращение удалено или больше не входит в вашу компетенцию. Очередь обновлена.",
+        "targetDateInvalid": "Некорректная дата. Выберите её в календаре.",
+        "unknown": "Не удалось изменить обращение. Повторите попытку."
+      }
+    },
+    "timeline": {
+      "reported": "Дата обращения"
+    },
+    "workOrders": {
+      "logTitle": "Наряды",
+      "contractor": "Подрядчик",
+      "body": "Наряд",
+      "preview": "Предпросмотр",
+      "to": "До",
+      "subject": "Тема",
+      "sending": "Отправка…",
+      "link": {
+        "revoking": "Отзыв…",
+        "photos": {
+          "saving": "Сохранение…"
+        }
+      },
+      "answer": {
+        "ACCEPTED": "Принято",
+        "DONE": "Завершено"
+      }
+    },
+    "open": {
+      "apartment": "Помещение",
+      "apartmentNone": "Выберите помещение",
+      "residentProtected": "Имя скрыто (защита персональных данных)",
+      "residentsRetry": "Повторить попытку"
+    },
+    "views": {
+      "UNASSIGNED": "Без ответственного",
+      "OVERDUE": "Просрочено",
+      "ALL": "Все"
+    },
+    "filter": {
+      "search": "Поиск",
+      "status": "Статус",
+      "statusOpen": "Открыто",
+      "type": "Тип",
+      "priority": "Приоритет"
+    },
+    "costResponsibility": {
+      "ASSOCIATION": "Товарищество"
+    },
+    "maintenanceResponsibility": {
+      "ASSOCIATION": "Товарищество"
+    },
+    "guide": {
+      "note": "Примечание"
+    },
+    "charges": {
+      "title": "Начисления"
+    },
+    "conversation": {
+      "you": "Вы",
+      "reporter": "Заявитель",
+      "signature": {
+        "BOARD": "Правление"
+      },
+      "message": "Сообщение",
+      "send": "Отправить",
+      "sending": "Отправка…",
+      "errors": {
+        "issueNotFoundHandler": "Обращение удалено или больше не входит в вашу компетенцию. Очередь обновлена."
+      }
+    },
+    "notes": {
+      "label": "Примечание",
+      "adding": "Добавление…"
+    },
+    "attachments": {
+      "adding": "Загрузка…"
+    },
+    "lifecycle": {
+      "knownFaultPublishing": "Публикация…",
+      "knownFaultWithdraw": "Отозвать",
+      "mergeTitle": "Дубликат",
+      "errors": {
+        "issueNotFound": "Обращение удалено или больше не входит в вашу компетенцию. Очередь обновлена.",
+        "unknown": "Не удалось сохранить. Повторите попытку."
+      }
+    },
+    "seededPlaces": {
+      "laundryRoom": "Прачечная",
+      "lift": "Лифт"
+    },
+    "entry": {
+      "answerYes": "Да",
+      "answerNo": "Нет",
+      "saving": "Сохранение…",
+      "errors": {
+        "dateInvalid": "Некорректная дата. Выберите её в календаре."
+      }
+    },
+    "fit": {
+      "place": {
+        "label": "Общая территория",
+        "none": "Не указано"
+      },
+      "finding": {
+        "kindNone": "Выберите…",
+        "kinds": {
+          "LIFT": "Лифт"
+        },
+        "targetDate": "Срок выполнения"
+      },
+      "errors": {
+        "issueNotFound": "Обращение удалено или больше не входит в вашу компетенцию. Очередь обновлена.",
+        "dateInvalid": "Некорректная дата. Выберите её в календаре.",
+        "unknown": "Не удалось изменить обращение. Повторите попытку."
+      }
+    },
+    "redaction": {
+      "remove": "Удалить",
+      "description": "Описание",
+      "location": "Местоположение",
+      "keep": "Оставить",
+      "removing": "Удаление…",
+      "legalHold": {
+        "place": "Установить обязательное сохранение данных",
+        "release": "Снять ограничение на удаление данных",
+        "saving": "Сохранение…"
+      }
+    },
+    "damageCase": {
+      "causes": {
+        "OTHER": "Прочее"
+      },
+      "saving": "Сохранение…"
+    },
+    "concerned": {
+      "protected": "Имя скрыто (защита персональных данных)",
+      "add": "Добавить",
+      "adding": "Добавление…"
+    }
+  },
+  "boardMailbox": {
+    "status": {
+      "NEW": "Новое",
+      "ANSWERED": "Отвечено",
+      "CLOSED": "Закрыто"
+    },
+    "inbox": {
+      "reading": "Загрузка…"
+    },
+    "thread": {
+      "replying": "Отправка…",
+      "readingEarlier": "Загрузка…"
+    },
+    "message": {
+      "received": "Получено"
+    }
+  },
+  "feed": {
+    "you": "Вы",
+    "authorUnknown": "Больше не числится в реестре.",
+    "readNews": "Прочитать новость",
+    "liked": "Отмечено",
+    "composer": {
+      "from": "От",
+      "to": "До",
+      "text": "Текст",
+      "uploading": "Загрузка…",
+      "remove": "Удалить",
+      "removeNamed": "Удалить {{name}}",
+      "preview": "Предпросмотр",
+      "previewLabel": "Предпросмотр",
+      "cancel": "Отмена",
+      "create": "Создать",
+      "headline": "Заголовок"
+    },
+    "thread": {
+      "label": "Комментарии",
+      "submit": "Отправить",
+      "sending": "Отправка…"
+    },
+    "report": {
+      "submit": "Отправить обращение",
+      "sending": "Отправка…",
+      "cancel": "Отмена"
+    },
+    "group": {
+      "addSubmit": "Добавить",
+      "adding": "Добавление…"
+    },
+    "reports": {
+      "title": "Публикации с жалобами",
+      "aPost": "Публикация",
+      "aComment": "Комментарий"
+    },
+    "strike": {
+      "cancel": "Отмена"
+    },
+    "scheduled": {
+      "withdraw": "Отмена",
+      "withdrawing": "Отмена…",
+      "withdrawKeep": "Сохранить"
+    },
+    "newSinceLastVisit": "Новое",
+    "edit": {
+      "open": "Редактировать",
+      "save": "Сохранить",
+      "saving": "Сохранение…",
+      "cancel": "Отмена"
+    },
+    "history": {
+      "close": "Закрыть"
+    },
+    "issue": {
+      "report": "Подать обращение"
+    },
+    "notRead": {
+      "reading": "Загрузка…"
+    }
+  },
+  "apartmentBinder": {
+    "archiveLink": "Архив документов",
+    "kind": {
+      "OTHER": "Прочее"
+    },
+    "filedAs": {
+      "BOARD": "Правление",
+      "you": "Вы"
+    },
+    "entry": {
+      "openFile": "Открыть {{title}}"
+    },
+    "size": {
+      "bytes": "{{size}} байт",
+      "kilobytes": "{{size}} КБ",
+      "megabytes": "{{size}} МБ"
+    },
+    "file": {
+      "title": "Заголовок",
+      "audience": "Для кого",
+      "file": "Файл",
+      "choose": "Выбрать файл",
+      "chosen": "Выбрано: {{fileName}}",
+      "working": "Добавление…"
+    },
+    "board": {
+      "chooser": "Помещение",
+      "choose": "Выберите помещение"
+    },
+    "errors": {
+      "tooLarge": "Размер файла превышает допустимый.",
+      "unsupportedType": "Файл не является PDF, независимо от расширения.",
+      "emptyFile": "Этот файл пуст.",
+      "noFile": "Файл не выбран.",
+      "unknown": "Не удалось выполнить действие. Повторите попытку."
+    }
+  },
+  "documents": {
+    "navLabel": "Документы",
+    "heading": "Архив документов",
+    "loading": "Загрузка архива",
+    "empty": "В архиве пока нет документов.",
+    "openFile": "Открыть {{title}}",
+    "uploadedOn": "Добавлено {{date}}",
+    "size": {
+      "bytes": "{{size}} байт",
+      "kilobytes": "{{size}} КБ",
+      "megabytes": "{{size}} МБ"
+    },
+    "audience": {
+      "board": "Правление",
+      "member": "Члены товарищества",
+      "public": "Опубликовано"
+    },
+    "filter": {
+      "legend": "Показать",
+      "all": "Все",
+      "none": "Нет документов для выбранной аудитории."
+    },
+    "categories": {
+      "bylaws": "Устав",
+      "minutes": "Протоколы",
+      "houseRules": "Правила проживания",
+      "annualReport": "Годовой отчёт"
+    },
+    "upload": {
+      "heading": "Добавить документ",
+      "title": "Заголовок",
+      "category": "Раздел архива",
+      "audience": "Для кого",
+      "file": "Файл",
+      "choose": "Выбрать файл",
+      "chosen": "Выбрано: {{fileName}}",
+      "submit": "Добавить документ",
+      "working": "Добавление…",
+      "saved": "Документ добавлен в архив."
+    },
+    "edit": {
+      "heading": "Редактировать {{title}}",
+      "open": "Редактировать",
+      "cancel": "Отмена",
+      "submit": "Сохранить изменения",
+      "working": "Сохранение…",
+      "saved": "Изменения сохранены.",
+      "remove": "Удалить",
+      "removeConfirm": "Удалить «{{title}}» из архива вместе с файлом?",
+      "removing": "Удаление…",
+      "removed": "Документ удалён."
+    },
+    "errors": {
+      "loadFailed": "Не удалось загрузить архив. Обновите страницу.",
+      "notFound": "Документа больше нет в архиве.",
+      "unsupportedType": "Файл не является PDF, независимо от расширения.",
+      "tooLarge": "Размер файла превышает допустимый.",
+      "empty": "Этот файл пуст.",
+      "noFile": "Файл не выбран.",
+      "unknown": "Не удалось сохранить. Повторите попытку.",
+      "unreadable": "Не удалось прочитать файл как PDF.",
+      "passwordProtected": "Файл защищён паролем, поэтому его текст нельзя прочитать.",
+      "readTimedOut": "Чтение файла заняло слишком много времени. Запросите меньше страниц за один раз.",
+      "readBusy": "Сейчас обрабатываются другие файлы. Повторите попытку позже."
+    },
+    "boardTitle": "Управление архивом"
+  },
+  "devices": {
+    "revoke": "Отозвать",
+    "revokeCancel": "Сохранить",
+    "displayMode": "Режим отображения"
+  },
+  "display": {
+    "open": "Режим отображения",
+    "title": "Режим отображения",
+    "form": {
+      "headerNone": "Нет",
+      "themeDark": "Тёмная",
+      "themeLight": "Светлая",
+      "locale": "Язык",
+      "localeSv": "Шведский",
+      "localeEn": "Английский"
+    },
+    "sources": {
+      "news": "Новости"
+    }
+  },
+  "screenContent": {
+    "loading": "Загрузка",
+    "calledOff": "Отменено",
+    "meetingWhen": "Когда",
+    "agenda": "Повестка",
+    "today": "Сегодня",
+    "tomorrow": "Завтра"
+  },
+  "siteAdmin": {
+    "pages": {
+      "edit": "Редактировать",
+      "editNamed": "Редактировать {{title}}"
+    },
+    "state": {
+      "draft": "Черновик",
+      "public": "Публично",
+      "memberOnly": "Только для членов товарищества"
+    },
+    "editor": {
+      "save": "Сохранить",
+      "title": "Заголовок",
+      "slug": "Адрес",
+      "removeBlock": "Удалить",
+      "headingLevelTwo": "Заголовок",
+      "documentBinder": "Раздел архива",
+      "blocks": {
+        "heading": "Заголовок",
+        "contactForm": "Форма обратной связи",
+        "boardRoster": "Правление"
+      },
+      "buttonPage": "Страница",
+      "buttonUrl": "Адрес",
+      "bannerHeading": "Заголовок",
+      "categories": {
+        "text": "Текст",
+        "association": "Товарищество"
+      },
+      "duplicate": "Дубликат",
+      "inserter": {
+        "cancel": "Отмена"
+      },
+      "settingsLabel": "Настройки"
+    },
+    "errors": {
+      "unknown": "Не удалось сохранить. Повторите попытку."
+    },
+    "menu": {
+      "heading": "Меню",
+      "fields": {
+        "page": "Страница",
+        "url": "Адрес"
+      },
+      "add": {
+        "working": "Добавление…"
+      },
+      "edit": {
+        "open": "Редактировать",
+        "cancel": "Отмена",
+        "submit": "Сохранить изменения",
+        "working": "Сохранение…",
+        "saved": "Изменения сохранены.",
+        "remove": "Удалить"
+      },
+      "errors": {
+        "unknown": "Не удалось сохранить. Повторите попытку."
+      },
+      "addPage": {
+        "add": "Добавить"
+      }
+    },
+    "facts": {
+      "notRecorded": "Не зарегистрировано",
+      "fields": {
+        "propertyDesignation": "Обозначение объекта недвижимости",
+        "land": "Земельный участок"
+      },
+      "legalPersons": {
+        "accepted": "Принято"
+      }
+    },
+    "place": {
+      "page": "Страница"
+    },
+    "builtIn": {
+      "address": "Адрес",
+      "manage": {
+        "NEWS": "Создать новость"
+      }
+    }
+  },
+  "news": {
+    "navLabel": "Создать новость",
+    "heading": "Новости",
+    "loading": "Загрузка новостей…",
+    "empty": "Пока нет новостей.",
+    "compose": {
+      "title": "Создать новость",
+      "editTitle": "Редактировать {{title}}",
+      "titleField": "Заголовок",
+      "slugField": "Адрес",
+      "bodyField": "Текст",
+      "onScreensField": "Показывать на экранах",
+      "submit": "Сохранить новость",
+      "working": "Сохранение…",
+      "saved": "Новость сохранена.",
+      "cancel": "Отмена"
+    },
+    "item": {
+      "draft": "Черновик",
+      "publishedPublic": "Опубликовано для всех",
+      "publishedMember": "Опубликовано для членов товарищества",
+      "publishedOn": "Опубликовано {{date}}",
+      "edit": "Редактировать",
+      "audience": "Для кого",
+      "audiencePublic": "Все",
+      "audienceMember": "Члены товарищества",
+      "publish": "Опубликовать",
+      "publishing": "Публикация…",
+      "published": "Новость опубликована.",
+      "unpublish": "Снять с публикации",
+      "remove": "Удалить",
+      "removing": "Удаление…",
+      "removed": "Новость удалена."
+    },
+    "delivery": {
+      "heading": "Рассылка",
+      "smsHeading": "SMS-рассылка",
+      "sent": "Отправлено: {{count}}",
+      "pending": "Ожидают: {{count}}",
+      "failed": "Ошибки: {{count}}"
+    },
+    "errors": {
+      "unknown": "Не удалось сохранить. Повторите попытку."
+    },
+    "site": {
+      "indexTitle": "Новости",
+      "heading": "Последние новости",
+      "allNews": "Все новости",
+      "newer": "Более новые новости",
+      "older": "Более старые новости",
+      "empty": "Пока нет новостей."
+    }
+  },
+  "bookings": {
+    "navLabel": "Бронирования",
+    "title": "Бронирования",
+    "intro": "Бронируйте доступные ресурсы и просматривайте свои бронирования.",
+    "loading": "Загрузка бронирований…",
+    "loadFailed": "Не удалось загрузить бронирования.",
+    "status": {
+      "BOOKED": "Забронировано",
+      "CANCELLED": "Отменено",
+      "RELEASED": "Освобождено"
+    },
+    "slot": {
+      "free": "Свободно",
+      "taken": "Забронировано",
+      "mine": "Ваше",
+      "past": "Прошло",
+      "chosen": "Выбрано",
+      "action": "Забронировать {{period}}"
+    },
+    "book": {
+      "title": "Забронировать",
+      "resource": "Что забронировать",
+      "apartment": "Помещение",
+      "earlier": "Ранее",
+      "later": "Позднее",
+      "loadingSlots": "Загрузка календаря…",
+      "noSlots": "На эти дни нет доступных ресурсов.",
+      "booking": "Бронирование…",
+      "booked": "Бронирование оформлено."
+    },
+    "mine": {
+      "title": "Ваши бронирования",
+      "empty": "У вас нет бронирований.",
+      "apartment": "Помещение",
+      "cancel": "Отмена",
+      "cancelNamed": "Отменить бронирование ресурса «{{resource}}»",
+      "cancelling": "Отмена…",
+      "cancelled": "Бронирование отменено, время снова доступно."
+    },
+    "board": {
+      "title": "Общий календарь",
+      "resource": "Ресурс",
+      "allResources": "Все",
+      "earlier": "Ранее",
+      "later": "Позднее",
+      "loading": "Загрузка календаря…",
+      "empty": "На эти дни нет бронирований.",
+      "bookedBy": "Забронировал",
+      "bookerUnknown": "Больше не числится в реестре.",
+      "cancelling": "Отмена…"
+    },
+    "errors": {
+      "slotTaken": "Это время уже занято. Календарь обновлён.",
+      "bookingNotFound": "Бронирование больше не существует. Список обновлён.",
+      "alreadyCancelled": "Бронирование уже отменено.",
+      "bookingStarted": "Бронирование уже началось, отмена недоступна.",
+      "bookingEnded": "Бронирование уже завершено.",
+      "rangeInvalid": "Недопустимый период календаря. Обновите страницу.",
+      "unknown": "Не удалось выполнить действие. Повторите попытку."
+    },
+    "boardTitle": "Управление бронированиями"
+  },
+  "motions": {
+    "navLabel": "Предложения",
+    "status": {
+      "SUBMITTED": "На рассмотрении правления",
+      "ACKNOWLEDGED": "Получено",
+      "WITHDRAWN": "Отозвано"
+    },
+    "submit": {
+      "sending": "Отправка…"
+    },
+    "mine": {
+      "withdraw": "Отозвать",
+      "withdrawing": "Отзыв…",
+      "withdrawnOn": "Вы отозвали это {{date}}."
+    },
+    "queue": {
+      "submittedBy": "От",
+      "submitterProtected": "Защищённые персональные данные: обратитесь к реестру.",
+      "submitterUnknown": "Больше не числится в реестре.",
+      "acknowledging": "Регистрация…"
+    },
+    "errors": {
+      "unknown": "Не удалось выполнить действие. Повторите попытку."
+    }
+  },
+  "sublets": {
+    "navLabel": "Субаренда",
+    "status": {
+      "SUBMITTED": "На рассмотрении правления",
+      "REFUSED": "Отказано",
+      "WITHDRAWN": "Отозвано"
+    },
+    "apply": {
+      "apartmentField": "Помещение",
+      "fromField": "От",
+      "toField": "До",
+      "sending": "Отправка…"
+    },
+    "mine": {
+      "save": "Сохранить",
+      "saving": "Сохранение…",
+      "cancelEdit": "Отмена",
+      "withdraw": "Отозвать",
+      "withdrawing": "Отзыв…",
+      "withdrawnOn": "Вы отозвали это {{date}}."
+    },
+    "queue": {
+      "title": "Заявки на субаренду",
+      "appliedBy": "От",
+      "applicantProtected": "Защищённые персональные данные: обратитесь к реестру.",
+      "applicantUnknown": "Больше не числится в реестре."
+    },
+    "errors": {
+      "unknown": "Не удалось выполнить действие. Повторите попытку."
+    }
+  },
+  "keyOrders": {
+    "status": {
+      "SUBMITTED": "На рассмотрении правления",
+      "WITHDRAWN": "Отозвано"
+    },
+    "place": {
+      "apartmentField": "Помещение",
+      "sending": "Отправка…"
+    },
+    "mine": {
+      "save": "Сохранить",
+      "saving": "Сохранение…",
+      "cancelEdit": "Отмена",
+      "withdraw": "Отозвать",
+      "withdrawing": "Отзыв…",
+      "withdrawnOn": "Вы отозвали это {{date}}."
+    },
+    "queue": {
+      "title": "Заказы ключей",
+      "orderedBy": "От",
+      "ordererProtected": "Защищённые персональные данные: обратитесь к реестру.",
+      "ordererUnknown": "Больше не числится в реестре."
+    },
+    "errors": {
+      "unknown": "Не удалось выполнить действие. Повторите попытку."
+    }
+  },
+  "events": {
+    "navLabel": "Мероприятия",
+    "title": "Мероприятия",
+    "attend": {
+      "loading": "Загрузка календаря…",
+      "signUp": "Зарегистрироваться"
+    },
+    "manage": {
+      "loading": "Загрузка календаря…",
+      "earlier": "Ранее",
+      "later": "Позднее",
+      "adding": "Сохранение…",
+      "startsAtField": "Начало",
+      "durationField": "Протоколы",
+      "endField": "Окончание",
+      "onScreensField": "Показывать на экранах",
+      "draft": "Черновик",
+      "publishedMember": "Опубликовано для членов товарищества",
+      "save": "Сохранить",
+      "saving": "Сохранение…",
+      "remove": "Удалить",
+      "removing": "Удаление…",
+      "audienceField": "Для кого",
+      "audienceMember": "Члены товарищества",
+      "publish": "Опубликовать",
+      "publishing": "Публикация…",
+      "dateCalledOff": "Отменено"
+    },
+    "rollCall": {
+      "attendeeUnknown": "Больше не числится в реестре."
+    },
+    "errors": {
+      "unknown": "Не удалось выполнить действие. Повторите попытку."
+    },
+    "boardTitle": "Управление мероприятиями"
+  },
+  "newsReader": {
+    "navLabel": "Новости",
+    "title": "Новости",
+    "loading": "Загрузка новостей…",
+    "article": {
+      "publishedOn": "Опубликовано {{date}}"
+    },
+    "thread": {
+      "title": "Комментарии",
+      "authorUnknown": "Больше не числится в реестре."
+    },
+    "errors": {
+      "unknown": "Не удалось выполнить действие. Повторите попытку."
+    }
+  },
+  "meetings": {
+    "navLabel": "Общие собрания",
+    "title": "Общие собрания",
+    "outcome": {
+      "REJECTED": "Отклонено"
+    },
+    "list": {
+      "open": "Открыто",
+      "concluding": "Регистрация…"
+    },
+    "agenda": {
+      "remove": "Удалить",
+      "saving": "Сохранение…"
+    },
+    "notice": {
+      "when": "Время"
+    },
+    "proxies": {
+      "title": "Доверенности",
+      "ground": "Основание"
+    },
+    "checkIn": {
+      "recording": "Регистрация…"
+    },
+    "decisions": {
+      "notRecorded": "Ничего не зарегистрировано",
+      "outcome": "Результат",
+      "votesFor": "За",
+      "votesAgainst": "Против",
+      "recording": "Регистрация…"
+    },
+    "capacity": {
+      "MEMBER": "Член товарищества"
+    },
+    "mode": {
+      "IN_PERSON": "Лично"
+    }
+  },
+  "charges": {
+    "navLabel": "Начисления",
+    "print": "Печать",
+    "remove": "Удалить",
+    "period": {
+      "from": "От",
+      "to": "До"
+    },
+    "column": {
+      "chargedOn": "Дата",
+      "chargedTo": "Начислено",
+      "apartment": "Помещение",
+      "reason": "Причина",
+      "vat": "НДС",
+      "amount": "Сумма",
+      "actions": "Действия"
+    },
+    "record": {
+      "party": {
+        "legend": "Начислено"
+      },
+      "person": "Член товарищества",
+      "apartment": "Помещение",
+      "vatTreatment": "НДС"
+    },
+    "correct": {
+      "cancel": "Отмена"
+    },
+    "errors": {
+      "dateNotACalendarDate": "Некорректная дата."
+    }
+  },
+  "accounting": {
+    "basis": {
+      "feeRows": "Извещения о начислениях",
+      "chargeRows": "Начисления"
+    },
+    "errors": {
+      "dateNotACalendarDate": "Некорректная дата."
+    }
+  },
+  "fees": {
+    "navLabel": "Взносы",
+    "print": "Печать",
+    "remove": "Удалить",
+    "column": {
+      "apartment": "Помещение",
+      "participationShare": "Доля участия",
+      "kinds": "За",
+      "actions": "Действия"
+    },
+    "record": {
+      "apartment": "Помещение",
+      "chooseApartment": "Выберите помещение",
+      "kind": "За"
+    },
+    "notification": {
+      "title": "Извещения о начислениях",
+      "from": "От",
+      "to": "До",
+      "documentTitle": "Извещения о начислениях",
+      "column": {
+        "total": "Итого",
+        "actions": "Действия"
+      }
+    },
+    "notice": {
+      "column": {
+        "apartment": "Помещение",
+        "amount": "Сумма",
+        "paymentReference": "Назначение платежа"
+      }
+    },
+    "errors": {
+      "dateNotACalendarDate": "Некорректная дата."
+    }
+  },
+  "dataProtection": {
+    "navLabel": "Защита персональных данных",
+    "title": "Защита персональных данных",
+    "processing": {
+      "seed": {
+        "memberRegister": {
+          "name": "Реестр членов товарищества"
+        },
+        "apartmentRegister": {
+          "name": "Реестр помещений"
+        },
+        "connectedApps": {
+          "name": "Подключённые приложения"
+        },
+        "issues": {
+          "name": "Обращения"
+        },
+        "documents": {
+          "name": "Архив документов"
+        },
+        "bookings": {
+          "name": "Бронирования"
+        },
+        "motions": {
+          "name": "Предложения"
+        },
+        "contactSubmissions": {
+          "name": "Форма обратной связи"
+        },
+        "brokerUpdateRequests": {
+          "name": "Запросы риелторов на обновление сведений"
+        },
+        "newsComments": {
+          "name": "Комментарии"
+        },
+        "subletApplications": {
+          "name": "Заявки на субаренду"
+        },
+        "keyOrders": {
+          "name": "Заказы ключей"
+        },
+        "memberCharges": {
+          "name": "Начисления"
+        },
+        "legalHolds": {
+          "name": "Обязательное сохранение данных"
+        }
+      },
+      "ended": "Завершено",
+      "productText": {
+        "adopting": "Сохранение…",
+        "yes": "Да",
+        "no": "Нет",
+        "fields": {
+          "name": "Название",
+          "retention": "Срок хранения"
+        }
+      },
+      "controller": {
+        "officer": "Ответственный за защиту персональных данных",
+        "jointControllerNone": "Нет"
+      }
+    },
+    "processors": {
+      "save": "Сохранить",
+      "saving": "Сохранение…",
+      "kind": {
+        "PLUGIN": "Плагин"
+      }
+    },
+    "breaches": {
+      "saving": "Сохранение…",
+      "state": {
+        "closed": "Закрыто"
+      }
+    },
+    "coverage": {
+      "appending": "Добавление…"
+    },
+    "categories": {
+      "personalData": {
+        "name": "Название",
+        "apartment": "Помещение",
+        "email": "Адрес электронной почты",
+        "postalAddress": "Почтовый адрес",
+        "personalIdentityNumber": "Персональный идентификационный номер",
+        "protected": "Защищённые персональные данные"
+      },
+      "dataSubject": {
+        "member": "Члены товарищества",
+        "resident": "Жильцы"
+      }
+    }
+  },
+  "actions": {
+    "group": {
+      "news": {
+        "title": "Новости"
+      },
+      "menu": {
+        "title": "Меню"
+      },
+      "comments": {
+        "title": "Комментарии"
+      },
+      "motions": {
+        "title": "Предложения"
+      },
+      "meetings": {
+        "title": "Общие собрания"
+      },
+      "issues": {
+        "title": "Обращения"
+      },
+      "contact": {
+        "title": "Форма обратной связи"
+      },
+      "documents": {
+        "title": "Документы"
+      }
+    }
+  },
+  "connectedApps": {
+    "navLabel": "Подключённые приложения",
+    "title": "Подключённые приложения",
+    "disconnectCancel": "Оставить",
+    "mine": {
+      "title": "Подключённые приложения"
+    },
+    "consent": {
+      "cancel": "Отмена"
+    }
+  },
+  "pendingChanges": {
+    "target": {
+      "kind": {
+        "news": "Новость",
+        "page": "Страница",
+        "issue": "Обращение"
+      },
+      "fact": {
+        "title": "Заголовок",
+        "slug": "Адрес",
+        "status": "Статус",
+        "visibility": "Для кого",
+        "issueStatus": "Статус",
+        "priority": "Приоритет",
+        "targetDate": "Срок выполнения",
+        "outcome": "Результат",
+        "assignee": "Ответственный"
+      },
+      "value": {
+        "status": {
+          "DRAFT": "Черновик",
+          "PUBLISHED": "Опубликовано",
+          "PUBLIC": "Опубликовано для всех"
+        },
+        "visibility": {
+          "PUBLIC": "Все",
+          "MEMBER": "Члены товарищества"
+        },
+        "priority": {
+          "URGENT": "Срочно",
+          "NORMAL": "Обычный",
+          "LOW": "Низкий"
+        },
+        "noTargetDate": "Нет",
+        "noOutcome": "Нет",
+        "noAssignee": "Без ответственного"
+      }
+    },
+    "reject": "Отклонить",
+    "rejectKeep": "Сохранить",
+    "meetingAgenda": {
+      "added": "Новое"
+    },
+    "value": {
+      "yes": "Да",
+      "no": "Нет"
+    }
+  },
+  "boardPage": {
+    "board": {
+      "sign": "Правление"
+    },
+    "administrator": {
+      "sign": "Администратор"
+    }
+  },
+  "board": {
+    "front": {
+      "title": "Требуют обработки",
+      "rowFailed": "Не удалось загрузить.",
+      "none": "Нет ожидающих задач",
+      "atLeast": "{{count}} или более",
+      "queue": {
+        "issues": "Обращения",
+        "boardMailbox": "Переписка без ответа в почте правления",
+        "motions": "Предложения, ожидающие рассмотрения",
+        "sublets": "Заявки на субаренду, ожидающие решения",
+        "keyOrders": "Заказы ключей, ожидающие ответа",
+        "brokerUpdateRequests": "Запросы риелторов на обновление сведений",
+        "accountRequests": "Запросы учётных записей, ожидающие решения",
+        "chatReports": "Публикации с жалобами",
+        "importProposals": "Предлагаемые списки членов для проверки"
+      },
+      "issues": {
+        "open": "Открыто",
+        "overdue": "Просрочено",
+        "unassigned": "Без ответственного"
+      }
+    }
+  },
+  "support": {
+    "signIn": {
+      "heading": "Доступ службы поддержки",
+      "working": "Выполняется вход…",
+      "retry": "Повторить попытку"
+    }
+  }
+}
