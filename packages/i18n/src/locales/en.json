@@ -1495,7 +1495,8 @@
       "defaultLocale": "Default language",
       "locale": {
         "sv": "Swedish",
-        "en": "English"
+        "en": "English",
+        "ru": "Russian"
       }
     },
     "addresses": {

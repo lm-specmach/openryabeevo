@@ -13,7 +13,7 @@ export const SUPPORTED_LOCALES = ["sv", "en", "ru"] as const;
 export type Locale = (typeof SUPPORTED_LOCALES)[number];
 
 export const DEFAULT_LOCALE: Locale = "sv";
-export const FALLBACK_LOCALE: Locale = "en";
+export const FALLBACK_LOCALE = "en" satisfies Locale;
 
 const DEFAULT_NAMESPACE = "translation";
 

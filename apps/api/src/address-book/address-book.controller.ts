@@ -14,6 +14,7 @@ import { z } from "zod";
 
 import type { RequestWithPrincipal } from "../authorization/authorization.guard";
 import { RequireCapability } from "../authorization/require-capability.decorator";
+import { SUPPORTED_LOCALES } from "../i18n/i18n.service";
 import {
   ADDRESS_BOOK_FILTERS,
   AddressBookService,
@@ -64,7 +65,7 @@ const createPersonSchema = z.object({
   phone: z.string().max(40).optional(),
   personalIdentityNumber: z.string().max(20).optional(),
   protectedPersonalData: z.boolean().optional(),
-  preferredLocale: z.enum(["sv", "en"]).optional(),
+  preferredLocale: z.enum(SUPPORTED_LOCALES).optional(),
 });
 
 const protectedFlagSchema = z.object({

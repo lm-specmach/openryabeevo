@@ -100,6 +100,13 @@ describe("applying the saved language on load", () => {
     expect(i18n.language).toBe("en");
   });
 
+  it("restores Russian from the saved viewer locale", async () => {
+    answer("person-1", "ru");
+    await fetchViewer();
+    expect(i18n.language).toBe("ru");
+    expect(i18n.t("nav.overview")).toBe("Обзор");
+  });
+
   it("keeps the default when the request fails, as before sign-in", async () => {
     fetchMock.mockResolvedValueOnce(new Response("{}", { status: 401 }));
 

@@ -75,6 +75,27 @@ describe("the preferred locale", () => {
     });
   });
 
+  it("saves Russian and renders Russian labels with English fallback", async () => {
+    saveOwnProfile.mockResolvedValue({
+      ok: true,
+      value: { preferredLocale: "ru" },
+    });
+    const session = userEvent.setup();
+    render(
+      <ThemeModeProvider>
+        <ProfilePanel viewer={VIEWER} />
+      </ThemeModeProvider>,
+    );
+    await session.selectOptions(screen.getByLabelText(/språk/i), "ru");
+    await session.click(screen.getByRole("button", { name: /^spara$/i }));
+    await waitFor(() => expect(i18n.language).toBe("ru"));
+    expect(saveOwnProfile).toHaveBeenCalledWith({ preferredLocale: "ru" });
+    expect(screen.getByRole("button", { name: "Сохранить" })).toBeTruthy();
+    expect(
+      i18n.t("settings.housingCooperative.organizationNumberHint"),
+    ).toBe(i18n.getFixedT("en")("settings.housingCooperative.organizationNumberHint"));
+  });
+
   it("leaves the sign-in screen alone when the save lands after the session ended", async () => {
     let answerSave: (result: unknown) => void = () => undefined;
     saveOwnProfile.mockReturnValue(
