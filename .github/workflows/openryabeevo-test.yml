@@ -1,0 +1,71 @@
+name: OpenRyaBeevo test image
+
+on:
+  push:
+    branches: [feature/russian-localization]
+  workflow_dispatch:
+
+concurrency:
+  group: openryabeevo-test-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    if: github.repository == 'lm-specmach/openryabeevo' && github.ref == 'refs/heads/feature/russian-localization'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/lm-specmach/openryabeevo
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check types and build workspace dependencies
+        run: pnpm exec turbo run typecheck --filter=@openbrf/api --filter=@openbrf/web --filter=@openbrf/i18n
+
+      - name: Test backend localization
+        working-directory: apps/api
+        run: pnpm exec vp test run src/i18n/i18n.service.spec.ts src/site/visitor-locale.spec.ts src/cli/processing-lines.spec.ts
+
+      - name: Test user interface localization
+        working-directory: apps/web
+        run: pnpm exec vp test run src/i18n/apply-viewer-locale.test.ts src/settings/ProfilePanel.test.tsx src/settings/HousingCooperativePanel.test.tsx
+
+      - name: Build image
+        run: |
+          set -eu
+          version="$(node -p 'require("./apps/api/package.json").version')"
+          # Use Docker Hub for the identical, digest-pinned official Node image.
+          sed 's|public.ecr.aws/docker/library/node|docker.io/library/node|g' Dockerfile > Dockerfile.ci
+          docker build -f Dockerfile.ci \
+            --build-arg "OPENBRF_VERSION=${version}" \
+            --build-arg "OPENBRF_REVISION=${GITHUB_SHA}" \
+            --label "org.opencontainers.image.source=https://github.com/${GITHUB_REPOSITORY}" \
+            --tag "${IMAGE}:sha-${GITHUB_SHA}" \
+            --tag "${IMAGE}:test" .
+
+      - name: Publish tested image to GHCR
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          printf '%s' "${GHCR_TOKEN}" | docker login ghcr.io --username "${GITHUB_ACTOR}" --password-stdin
+          docker push "${IMAGE}:sha-${GITHUB_SHA}"
+          docker push "${IMAGE}:test"
