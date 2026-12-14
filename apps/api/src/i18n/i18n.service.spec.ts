@@ -46,9 +46,13 @@ describe("I18nService", () => {
 
   it("renders Russian translations and falls back to English for untranslated keys", () => {
     const russian = service.translatorFor("ru");
-    expect(russian("welcome.tagline")).toBe("Товарищество владеет своими данными");
+    expect(russian("welcome.tagline")).toBe(
+      "Товарищество владеет своими данными",
+    );
     expect(russian("settings.housingCooperative.organizationNumberHint")).toBe(
-      service.translatorFor("en")("settings.housingCooperative.organizationNumberHint"),
+      service.translatorFor("en")(
+        "settings.housingCooperative.organizationNumberHint",
+      ),
     );
   });
 

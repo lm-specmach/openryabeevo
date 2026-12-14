@@ -91,9 +91,11 @@ describe("the preferred locale", () => {
     await waitFor(() => expect(i18n.language).toBe("ru"));
     expect(saveOwnProfile).toHaveBeenCalledWith({ preferredLocale: "ru" });
     expect(screen.getByRole("button", { name: "Сохранить" })).toBeTruthy();
-    expect(
-      i18n.t("settings.housingCooperative.organizationNumberHint"),
-    ).toBe(i18n.getFixedT("en")("settings.housingCooperative.organizationNumberHint"));
+    expect(i18n.t("settings.housingCooperative.organizationNumberHint")).toBe(
+      i18n.getFixedT("en")(
+        "settings.housingCooperative.organizationNumberHint",
+      ),
+    );
   });
 
   it("leaves the sign-in screen alone when the save lands after the session ended", async () => {
