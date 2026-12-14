@@ -52,6 +52,22 @@ describe("I18nService", () => {
     );
   });
 
+  it("uses rubles in every supported locale without changing the amount", () => {
+    const amount = "1234.56";
+    for (const locale of ["en", "sv", "ru"]) {
+      const t = service.translatorFor(locale);
+      expect(t("fees.amountWithUnit", { amount })).toBe(
+        locale === "ru" ? "1234.56 ₽" : "1234.56 RUB",
+      );
+      expect(t("accounting.basis.amountWithUnit", { amount })).toBe(
+        locale === "ru" ? "1234.56 ₽" : "1234.56 RUB",
+      );
+      expect(t("charges.total", { total: amount })).toContain(
+        locale === "ru" ? "1234.56 ₽" : "1234.56 RUB",
+      );
+    }
+  });
+
   it("merges plugin resources under a namespace of their own", () => {
     service.addPluginResources("occupancy-summary", {
       sv: { heading: "Belaggning" },

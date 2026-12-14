@@ -2164,7 +2164,7 @@ function readInitialShareCapital(value: string | null): string | null {
   }
   if (!/^\d{1,12}(\.\d{1,2})?$/.test(trimmed)) {
     throw new ApartmentRegisterError(
-      "That is not a sum of kronor and ore.",
+      "That is not a sum of rubles and kopecks.",
       "initial-share-capital-not-a-sum",
     );
   }

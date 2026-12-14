@@ -2,8 +2,10 @@
 
 Russian translations are incremental. English remains the fallback; Swedish remains the original default. Russian can be selected in account and association settings. The backend also recognizes ru-RU.
 
-Coverage: 3064 of 6478 source keys are present in the Russian dictionary (including intentionally unchanged names and identifiers), plus 58 additional Russian plural forms. Remaining: 3414 source keys. The third iteration adds 819 keys, emphasizing administration, communications, the registers, issue handling and work orders, meetings and events.
+Coverage: 3492 of 6478 source keys are present in the Russian dictionary (including intentionally unchanged names and identifiers), plus 62 additional Russian plural forms. Remaining: 2986 source keys. This iteration includes email templates, SMS, moving and transfer workflows, fees, charges, accounting, and data access reports.
 
-Review translations in context, especially legal and financial terms. Russian localization does not change Swedish statutory rules, currency, data formats or seeded data in an existing installation.
+## Currency for OpenRyaBeevo
+
+The deployment is intended for a Russian association and uses Russian rubles (RUB, ₽) for monetary amounts across all interface languages. There is no currency field or automatic conversion in the existing single-currency data model. Existing numerical amounts are unchanged; any previously recorded SEK amounts must be reviewed before upgrading. Use test data until the local accounting and payment rules are adapted. Swedish payment identifiers (Bankgiro, Plusgiro) and statutory rules remain part of the upstream model. The external accounting export is still based on the upstream contract and requires a separate adaptation to Russian accounting.
 
 Before merging: complete translations, review i18next plural forms, verify placeholders and rich-text markers, review hardcoded language checks and locale-dependent formatting, run type checks and tests, verify a clean installation and existing user settings, and test Russian mail and public pages.

@@ -1164,7 +1164,7 @@ function apartmentOn(
 function readAmount(text: string): string {
   if (!/^\d{1,12}(\.\d{1,2})?$/.test(text)) {
     throw new MemberChargeError(
-      "An amount is stated in kronor and at most two decimal places.",
+      "An amount is stated in rubles and at most two decimal places.",
       "amount-not-a-sum",
     );
   }
