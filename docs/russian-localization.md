@@ -2,7 +2,7 @@
 
 Russian translations are incremental. English remains the fallback; Russian is the default language of the web interface before sign-in and after sign-out; saved user preferences still apply after sign-in. The backend and existing association defaults are unchanged. Russian can be selected in account and association settings. The backend also recognizes ru-RU.
 
-Coverage: 3612 of 6478 source keys are present in the Russian dictionary (including intentionally unchanged names and identifiers), plus 66 additional Russian plural forms. Remaining: 2866 source keys. This iteration includes email templates, SMS, moving and transfer workflows, fees, charges, accounting, and data access reports. The board work-order panel and the contractor’s link page now have complete Russian dictionary coverage. The resident issue form, issue lists, and filing from posts now have complete Russian dictionary coverage.
+Coverage: 3658 of 6478 source keys are present in the Russian dictionary (including intentionally unchanged names and identifiers), plus 74 additional Russian plural forms. Remaining: 2820 source keys. This iteration includes email templates, SMS, moving and transfer workflows, fees, charges, accounting, and data access reports. The board work-order panel and the contractor’s link page now have complete Russian dictionary coverage. The resident issue form, issue lists, and filing from posts now have complete Russian dictionary coverage. The board’s issue handling and linking flows are now covered, including duplicate handling and shared-fault notices.
 
 ## Currency for OpenRyaBeevo
 
