@@ -401,18 +401,17 @@ describe("the overview for a board member", () => {
         .getByRole("link", { name: "Att hantera" })
         .getAttribute("href"),
     ).toBe("/board");
-    expect(within(line).getAllByRole("link")).toHaveLength(1);
   });
 
   it("shows the website messages shortcut without listing the other queues", async () => {
     renderFor(BOARD_MEMBER);
     await within(await boardLine()).findByText("15 saker väntar");
 
+    const line = within(await boardLine());
     expect(
-      screen.getByRole("link", {
-        name: /Obehandlade meddelanden från webbplatsen/,
-      }).textContent,
-    ).toContain("2");
+      line.getByText("Obehandlade meddelanden från webbplatsen: 2"),
+    ).toBeTruthy();
+    expect(line.getByRole("link", { name: "Att besvara" })).toBeTruthy();
     expect(screen.queryByRole("heading", { name: "Att hantera" })).toBeNull();
     expect(screen.queryByRole("region")).toBeNull();
     expect(screen.queryByRole("link", { name: "Nya ärenden" })).toBeNull();
@@ -464,6 +463,9 @@ describe("the overview for a board member", () => {
 
     const line = await boardLine();
     expect(await within(line).findByText("Inget väntar")).toBeTruthy();
+    expect(
+      within(line).queryByRole("link", { name: "Att besvara" }),
+    ).toBeNull();
     expect(
       within(line).getByRole("link", { name: "Att hantera" }),
     ).toBeTruthy();

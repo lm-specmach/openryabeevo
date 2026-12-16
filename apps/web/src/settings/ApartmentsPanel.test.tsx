@@ -2,7 +2,7 @@ import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
-import "../i18n";
+import i18n from "../i18n";
 import type { AddressView } from "../api/instance";
 import { ApartmentsPanel } from "./ApartmentsPanel";
 
@@ -97,6 +97,29 @@ describe("the generator", () => {
     ).toEqual(["1001", "1002", "1101", "1102"]);
   });
 
+  it("saves sequential Russian apartment numbers with independent floors", async () => {
+    await i18n.changeLanguage("ru");
+    try {
+      const session = userEvent.setup();
+      renderPanel();
+      await session.click(screen.getByRole("button", { name: "Сформировать" }));
+      const numbers = screen.getAllByRole<HTMLInputElement>("textbox");
+      expect(numbers.map((input) => input.value)).toEqual(
+        Array.from({ length: 12 }, (_, index) => String(index + 1)),
+      );
+      await session.click(screen.getByRole("button", { name: /сохранить/i }));
+      expect(addApartments).toHaveBeenCalledWith(
+        "address-1",
+        Array.from({ length: 12 }, (_, index) => ({
+          number: String(index + 1),
+          floor: Math.floor(index / 4),
+        })),
+      );
+    } finally {
+      await act(() => i18n.changeLanguage("sv"));
+    }
+  });
+
   it("generates only the floors that fit above a high lowest floor", async () => {
     const session = userEvent.setup();
     renderPanel();
@@ -136,19 +159,29 @@ describe("the generator", () => {
     expect((numberFields()[0] as HTMLInputElement).value).toBe("0901");
   });
 
-  it("names the floor in words beside the number", async () => {
+  it("allows floors to be edited and cleared independently of the number", async () => {
     const session = userEvent.setup();
     renderPanel();
 
     await generate(session, { floors: "2", perFloor: "1" });
+    const [entrance, first] = screen.getAllByRole<HTMLInputElement>(
+      "spinbutton",
+      { name: /^våning$/i },
+    );
+    expect(entrance?.value).toBe("0");
+    expect(first?.value).toBe("1");
+    if (!entrance || !first) throw new Error("Missing floor inputs");
 
-    // A four-digit code is not a sentence: the board grouping reads "Entreplan".
-    // Scoped to the table, since the panel's own help text uses the word too.
-    const cells = screen
-      .getAllByRole("cell")
-      .map((cell) => cell.textContent ?? "");
-    expect(cells).toContain("Entréplan");
-    expect(cells).toContain("Plan 1");
+    await session.clear(entrance);
+    await session.type(entrance, "3");
+    await session.clear(first);
+    await session.click(
+      screen.getByRole("button", { name: /spara lägenheterna/i }),
+    );
+    expect(addApartments).toHaveBeenCalledWith("address-1", [
+      { number: "1001", floor: 3 },
+      { number: "1101", floor: null },
+    ]);
   });
 
   it("sets the numbers in the data face", async () => {
@@ -181,8 +214,8 @@ describe("editing before committing", () => {
 
     await waitFor(() => {
       expect(addApartments).toHaveBeenCalledWith("address-1", [
-        { number: "1011" },
-        { number: "1002" },
+        { number: "1011", floor: 0 },
+        { number: "1002", floor: 0 },
       ]);
     });
   });
@@ -205,7 +238,7 @@ describe("editing before committing", () => {
 
     await waitFor(() => {
       expect(addApartments).toHaveBeenCalledWith("address-1", [
-        { number: "1001" },
+        { number: "1001", floor: 0 },
       ]);
     });
   });

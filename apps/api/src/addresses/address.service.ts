@@ -250,7 +250,10 @@ export class AddressService {
     const data = rows.map((row) => ({
       addressId,
       number: row.number,
-      floor: row.floor ?? floorOfApartmentNumber(row.number),
+      floor:
+        row.floor === undefined
+          ? floorOfApartmentNumber(row.number)
+          : row.floor,
     }));
 
     const result = await this.prisma.apartment.createMany({
