@@ -44,15 +44,13 @@ describe("I18nService", () => {
     },
   );
 
-  it("renders Russian translations and falls back to English for untranslated keys", () => {
+  it("renders Russian translations for the welcome screen and settings", () => {
     const russian = service.translatorFor("ru");
     expect(russian("welcome.tagline")).toBe(
       "Товарищество владеет своими данными",
     );
     expect(russian("settings.housingCooperative.organizationNumberHint")).toBe(
-      service.translatorFor("en")(
-        "settings.housingCooperative.organizationNumberHint",
-      ),
+      "Десять цифр, например 769600-1234. Номер печатается в официальных выписках.",
     );
   });
 

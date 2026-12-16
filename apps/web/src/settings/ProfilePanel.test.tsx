@@ -92,9 +92,7 @@ describe("the preferred locale", () => {
     expect(saveOwnProfile).toHaveBeenCalledWith({ preferredLocale: "ru" });
     expect(screen.getByRole("button", { name: "Сохранить" })).toBeTruthy();
     expect(i18n.t("settings.housingCooperative.organizationNumberHint")).toBe(
-      i18n.getFixedT("en")(
-        "settings.housingCooperative.organizationNumberHint",
-      ),
+      "Десять цифр, например 769600-1234. Номер печатается в официальных выписках.",
     );
   });
 
