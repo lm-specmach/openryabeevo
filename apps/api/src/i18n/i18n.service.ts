@@ -1,6 +1,7 @@
 import { Injectable, type OnModuleInit } from "@nestjs/common";
 import en from "@openbrf/i18n/locales/en.json";
 import sv from "@openbrf/i18n/locales/sv.json";
+import ru from "@openbrf/i18n/locales/ru.json";
 import { createInstance, type i18n, type TFunction } from "i18next";
 
 /**
@@ -8,11 +9,11 @@ import { createInstance, type i18n, type TFunction } from "i18next";
  * product is Swedish-first; English is the fallback and the canonical key
  * source (decision 34).
  */
-export const SUPPORTED_LOCALES = ["sv", "en"] as const;
+export const SUPPORTED_LOCALES = ["sv", "en", "ru"] as const;
 export type Locale = (typeof SUPPORTED_LOCALES)[number];
 
 export const DEFAULT_LOCALE: Locale = "sv";
-export const FALLBACK_LOCALE: Locale = "en";
+export const FALLBACK_LOCALE = "en" satisfies Locale;
 
 const DEFAULT_NAMESPACE = "translation";
 
@@ -44,6 +45,7 @@ export class I18nService implements OnModuleInit {
       resources: {
         en: { [DEFAULT_NAMESPACE]: en },
         sv: { [DEFAULT_NAMESPACE]: sv },
+        ru: { [DEFAULT_NAMESPACE]: ru },
       },
       lng: DEFAULT_LOCALE,
       fallbackLng: FALLBACK_LOCALE,

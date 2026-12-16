@@ -1495,7 +1495,8 @@
       "defaultLocale": "Standardspråk",
       "locale": {
         "sv": "Svenska",
-        "en": "Engelska"
+        "en": "Engelska",
+        "ru": "Ryska"
       }
     },
     "addresses": {
@@ -3112,13 +3113,17 @@
         "failed": "Fastighetsbeteckningen kunde inte registreras."
       },
       "shares": {
+        "calculateByArea": "Beräkna andelstal efter yta",
+        "missingArea": "Ange ytan för följande lägenheter: {{apartments}}.",
+        "areaPreview": "Granska andelstalen innan du sparar. Utrymmen med noll rum ingår inte.",
+        "areaAndPreviousShare": "Yta (m²) / nuvarande andelstal",
         "title": "Andelstal och insatser",
         "description": "Registrera lägenheternas andelstal och insatser. Alla på en gång, eftersom siffrorna kommer från en stadgebilaga eller ett kalkylblad.",
         "notDerived": "Registret håller siffrorna. Ingenting i Open BRF räknar fram en avgift ur dem: grunderna för beräkning av årsavgiften är en stadgefråga (BRL 9 kap. 5 § första stycket 5) och det är styrelsen som fastställer avgifterna (BRL 9 kap. 13 §). Avgiftsskärmen erbjuder andelstalet som hjälp, inget mer.",
         "edit": "Registrera andelstal och insatser",
         "submit": "Spara siffrorna",
         "cancel": "Avbryt",
-        "failed": "Siffrorna kunde inte sparas. Kontrollera att andelstalen är tal och att insatserna är summor i kronor och öre.",
+        "failed": "Siffrorna kunde inte sparas. Kontrollera att andelstalen är tal och att insatserna är summor i rubel och kopek.",
         "changed": "Någon annan har sparat siffror för en av lägenheterna sedan du öppnade formuläret, så ingenting sparades. Registret nedanför visar nu de aktuella siffrorna. Anteckna det du har skrivit, avbryt och öppna formuläret igen.",
         "changedUnread": "Någon annan har sparat siffror för en av lägenheterna sedan du öppnade formuläret, så ingenting sparades, och registret gick inte att läsa om. Anteckna det du har skrivit och ladda om sidan innan du öppnar formuläret igen.",
         "shareFor": "Andelstal för {{apartment}}",
@@ -3139,7 +3144,9 @@
         "areaFor": "Boarea i kvadratmeter för {{apartment}}",
         "spacesFor": "Övriga utrymmen för {{apartment}}",
         "planFor": "Dag då den ekonomiska planen för {{apartment}} registrerades",
+        "totalAreaFor": "Total yta för {{apartment}}",
         "column": {
+          "totalArea": "Total yta (m²)",
           "apartment": "Lägenhet",
           "livingArea": "Boarea (m²)"
         }
@@ -3370,8 +3377,8 @@
       "transferReferenceRequired": "Ange en hänvisning till avtalet. Utdraget ur lägenhetsförteckningen anger en för varje upplåtelse och varje överlåtelse, och posten går inte att ta bort när den väl är registrerad.",
       "grantHasNoSeller": "En upplåtelse har ingen tidigare innehavare. Välj överlåtelse om bostadsrätten byter innehavare.",
       "dateNotACalendarDate": "Datumet finns inte i kalendern. Kontrollera dag och månad.",
-      "invalidBody": "Kontrollera datumen och priset. Ett datum måste finnas i kalendern, och ett pris anges i kronor med högst två decimaler.",
-      "priceNotAnAmount": "Ange priset i kronor, med högst två decimaler, till exempel 2 150 000,50.",
+      "invalidBody": "Kontrollera datumen och priset. Ett datum måste finnas i kalendern, och ett pris anges i rubel med högst två decimaler.",
+      "priceNotAnAmount": "Ange priset i rubel, med högst två decimaler, till exempel 2 150 000,50.",
       "sellerIsAcquirer": "Den tidigare och den nya innehavaren är samma person. Välj rätt tidigare innehavare.",
       "sellerNotTenantOwner": "Den tidigare innehavaren var inte bostadsrättshavare för den här lägenheten på avtalsdagen. Kontrollera tidigare innehavare och datum.",
       "transferWithoutTenantOwnership": "En överlåtelse eller upplåtelse kan bara registreras för en bostadsrättshavare. Registrera flytten som medlem, eller ta bort överlåtelsen eller upplåtelsen.",
@@ -4454,7 +4461,7 @@
       "withheld": "Visas inte: den som anmälde ärendet har skyddade personuppgifter, och en debitering skulle visa vem det är.",
       "loading": "Läser debiteringarna...",
       "loadFailed": "Debiteringarna gick inte att läsa just nu.",
-      "amount": "<data>{{amount}}</data> kr"
+      "amount": "<data>{{amount}}</data> RUB"
     },
     "conversation": {
       "title": "Meddelanden med anmälaren",
@@ -6846,7 +6853,7 @@
     "remove": "Ta bort",
     "removeConfirm": "Ta bort debiteringen daterad {{chargedOn}}, {{reason}}? Den försvinner ur debiteringslängden och ingenting här lägger tillbaka den.",
     "stamp": "Debiteringslängd - {{from}} till {{to}} - framställd {{date}}",
-    "total": "Summa {{total}} kr",
+    "total": "Summa {{total}} RUB",
     "period": {
       "from": "Från",
       "to": "Till"
@@ -6892,7 +6899,7 @@
       "choose": "Välj",
       "personMovedIn": "{{person}} (inflyttad {{movedInOn}})",
       "chargedOn": "Debiteringsdatum",
-      "amount": "Belopp i kronor",
+      "amount": "Belopp i rubel",
       "reason": "Vad debiteringen avser",
       "vatTreatment": "Moms",
       "vatRatePercent": "Sats i procent",
@@ -6927,7 +6934,7 @@
       "dateNotACalendarDate": "Det är inget datum.",
       "dateInTheFuture": "En debitering kan inte dateras framåt i tiden.",
       "dateBeyondRetention": "En debitering kan inte dateras före de sju år som föreningen sparar debiteringar.",
-      "amountNotASum": "Ange beloppet i kronor, med högst två decimaler.",
+      "amountNotASum": "Ange beloppet i rubel, med högst två decimaler.",
       "amountNotPositive": "En debitering är ett positivt belopp. En kreditering görs i bokföringssystemet.",
       "reasonRequired": "Ange vad debiteringen avser.",
       "vatRateRequired": "Ange satsen för en debitering som bär moms.",
@@ -6953,10 +6960,10 @@
       "runsAreWhole": "En avisering hör till den period som dess egen period börjar i, och tas med i sin helhet: ett kvartal som aviseras från januari ligger i sin helhet på januaris fil. En debitering hör till den dag den är daterad.",
       "feeRows": "Avier",
       "chargeRows": "Debiteringar",
-      "rowsWithTotal_one": "{{count}} rad, {{amount}} kr",
-      "rowsWithTotal_other": "{{count}} rader, {{amount}} kr",
+      "rowsWithTotal_one": "{{count}} rad, {{amount}} RUB",
+      "rowsWithTotal_other": "{{count}} rader, {{amount}} RUB",
       "total": "Tillsammans",
-      "amountWithUnit": "{{amount}} kr",
+      "amountWithUnit": "{{amount}} RUB",
       "download": "Hämta bokföringsunderlaget",
       "stamp": "Bokföringsunderlag - {{from}} till {{to}} - framställt {{date}}",
       "columnsAreDocumented": "Kolumnerna är stabila och dokumenterade, så en mappning till ert bokföringsprogram skrivs en gång och lämnas sedan i fred.",
@@ -6981,8 +6988,8 @@
     "documentTitle": "Avgiftsregister",
     "basisOnly": "Listan visar vad som gäller per månad. Den säger ingenting om vad som har betalats.",
     "on": "Gäller den",
-    "amountWithUnit": "{{amount}} kr",
-    "stamp": "Avgiftsregister - gäller {{date}} - {{total}} kr per månad",
+    "amountWithUnit": "{{amount}} RUB",
+    "stamp": "Avgiftsregister - gäller {{date}} - {{total}} RUB per månad",
     "remove": "Ta bort",
     "removeConfirm": "Ta bort {{kind}} för {{apartment}}? Avgiften försvinner ur registret och ingenting här lägger tillbaka den.",
     "removeNamed": "Ta bort {{kind}} för {{apartment}}",
@@ -7019,7 +7026,7 @@
       "chooseApartment": "Välj lägenhet",
       "kind": "Avser",
       "appliesFrom": "Gäller från",
-      "monthlyAmount": "Belopp per månad i kronor",
+      "monthlyAmount": "Belopp per månad i rubel",
       "vatTreatment": "Moms",
       "vatRatePercent": "Momssats i procent",
       "submit": "Registrera avgiften",
@@ -7031,8 +7038,8 @@
       "notDerived": "Förslaget räknas ut här och nu och lagras aldrig. Det är beloppet ni registrerar som gäller, inte andelstalet: grunderna för beräkning av årsavgiften är en stadgefråga (BRL 9 kap. 5 § första stycket 5) och det är styrelsen som fastställer avgifterna (BRL 9 kap. 13 §).",
       "open": "Visa hjälpen",
       "close": "Dölj hjälpen",
-      "yearlyTotal": "Årets summa i kronor",
-      "unallocated": "{{amount}} kr fördelas inte - avrundning nedåt och lägenheter utan andelstal."
+      "yearlyTotal": "Årets summa i rubel",
+      "unallocated": "{{amount}} RUB fördelas inte - avrundning nedåt och lägenheter utan andelstal."
     },
     "notification": {
       "title": "Avisering",
@@ -7082,7 +7089,7 @@
       "notFound": "Avgiften finns inte längre.",
       "apartmentNotFound": "Lägenheten finns inte i registret.",
       "dateNotACalendarDate": "Det är inget datum.",
-      "amountNotASum": "Beloppet är ingen summa i kronor och öre.",
+      "amountNotASum": "Beloppet är ingen summa i rubel och kopek.",
       "amountNotPositive": "En avgift är ett positivt belopp.",
       "vatRateRequired": "Ange momssatsen för en momspliktig avgift.",
       "vatRateNotApplicable": "En momsfri avgift har ingen momssats.",
@@ -7994,6 +8001,7 @@
         "sublets": "Ansökningar om andrahandsupplåtelse att besluta om",
         "keyOrders": "Nyckelbeställningar att besvara",
         "brokerUpdateRequests": "Mäklares förfrågningar om uppdatering",
+        "contactSubmissions": "Obehandlade meddelanden från webbplatsen",
         "accountRequests": "Kontoansökningar att besluta om",
         "chatReports": "Anmälda inlägg",
         "importProposals": "Föreslagna medlemslistor att granska"

@@ -48,6 +48,7 @@ interface Draft {
 interface OpenForm {
   opened: Record<string, ApartmentShares>;
   draft: Record<string, Draft>;
+  areaPreview?: true;
 }
 
 const NOTICE_KEY = {
@@ -115,6 +116,7 @@ export function ApartmentSharesPanel({
     "invalid" | "changed" | "changed-unread" | null
   >(null);
   const draft = form?.draft ?? null;
+  const [missingAreas, setMissingAreas] = useState<string[]>([]);
   /*
    * The register in its current order, but only the apartments the form opened
    * with. A refused save reads the register again while the form stays open,
@@ -128,6 +130,7 @@ export function ApartmentSharesPanel({
 
   const open = useCallback((): void => {
     setFailure(null);
+    setMissingAreas([]);
     const opened = Object.fromEntries(
       rows.map((row): [string, ApartmentShares] => [
         row.apartmentId,
@@ -166,6 +169,40 @@ export function ApartmentSharesPanel({
     },
     [],
   );
+
+  const calculateByArea = (): void => {
+    if (form === null) return;
+
+    const apartments = openedRows.filter((row) => row.roomCount !== 0);
+    const missing = apartments.filter(
+      (row) => !row.totalArea || Number(row.totalArea) <= 0,
+    );
+    setMissingAreas(missing.map((row) => row.designation));
+    if (missing.length > 0 || apartments.length === 0) return;
+
+    const areas = apartments.map((row) =>
+      BigInt(Math.round(Number(row.totalArea) * 100)),
+    );
+    const total = areas.reduce((sum, area) => sum + area, 0n);
+    const scale = 100_000_000n;
+    let cumulativeArea = 0n;
+    let allocated = 0n;
+    const draft = { ...form.draft };
+    for (const [index, apartment] of apartments.entries()) {
+      cumulativeArea += areas[index] ?? 0n;
+      // Round the cumulative share so the individual shares add up to one.
+      const cumulativeShare = (cumulativeArea * scale + total / 2n) / total;
+      const share = cumulativeShare - allocated;
+      allocated = cumulativeShare;
+      const entry = draft[apartment.apartmentId];
+      if (entry === undefined) continue;
+      draft[apartment.apartmentId] = {
+        ...entry,
+        participationShare: (Number(share) / Number(scale)).toFixed(8),
+      };
+    }
+    setForm({ ...form, draft, areaPreview: true });
+  };
 
   const submit = useCallback(async (): Promise<void> => {
     if (form === null) {
@@ -266,6 +303,26 @@ export function ApartmentSharesPanel({
             void submit();
           }}
         >
+          <button
+            type="button"
+            className={SECONDARY_BUTTON}
+            onClick={calculateByArea}
+            disabled={saving || !openedRows.some((row) => row.roomCount !== 0)}
+          >
+            {t("registers.apartment.shares.calculateByArea")}
+          </button>
+          {missingAreas.length > 0 && (
+            <Notice tone="warn" live>
+              {t("registers.apartment.shares.missingArea", {
+                apartments: missingAreas.join(", "),
+              })}
+            </Notice>
+          )}
+          {form?.areaPreview && (
+            <p className={HINT}>
+              {t("registers.apartment.shares.areaPreview")}
+            </p>
+          )}
           <div className={TABLE_SCROLL}>
             <table className={TABLE}>
               <caption className="sr-only">
@@ -276,6 +333,11 @@ export function ApartmentSharesPanel({
                   <th scope="col" className={HEAD_CELL}>
                     {t("registers.apartment.shares.column.apartment")}
                   </th>
+                  {form?.areaPreview && (
+                    <th scope="col" className={HEAD_CELL}>
+                      {t("registers.apartment.shares.areaAndPreviousShare")}
+                    </th>
+                  )}
                   <th scope="col" className={HEAD_CELL}>
                     {t("registers.apartment.column.participationShare")}
                   </th>
@@ -288,6 +350,14 @@ export function ApartmentSharesPanel({
                 {openedRows.map((row) => (
                   <tr key={row.apartmentId} className={ROW}>
                     <td className={DATA_CELL}>{row.designation}</td>
+                    {form?.areaPreview && (
+                      <td className={DATA_CELL}>
+                        {row.roomCount === 0 ? "—" : row.totalArea}
+                        {" / "}
+                        {form.opened[row.apartmentId]?.participationShare ??
+                          "—"}
+                      </td>
+                    )}
                     <td className={CELL}>
                       <label className={LABEL}>
                         <span className="sr-only">

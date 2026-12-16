@@ -146,6 +146,9 @@ export function HousingCooperativePanel({
             <option value="en">
               {t("settings.housingCooperative.locale.en")}
             </option>
+            <option value="ru">
+              {t("settings.housingCooperative.locale.ru")}
+            </option>
           </select>
         </label>
 

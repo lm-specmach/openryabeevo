@@ -12,13 +12,13 @@ import {
   resetAppliedViewerLocale,
   resetViewerLocale,
 } from "./apply-viewer-locale";
-import i18n from "./index";
+import i18n, { DEFAULT_LANGUAGE } from "./index";
 
 /**
  * A page opened by its address speaks the language its person saved.
  *
- * The page starts in Swedish and only the settings panel switched it, so a
- * fresh load went back to Swedish for someone who had chosen English.
+ * The page starts in Russian and only the settings panel switched it, so a
+ * fresh load went back to Russian for someone who had chosen English.
  */
 
 const fetchMock = vi.fn();
@@ -82,22 +82,29 @@ beforeEach(async () => {
   fetchMock.mockReset();
   vi.stubGlobal("fetch", fetchMock);
   resetAppliedViewerLocale();
-  await i18n.changeLanguage("sv");
+  await i18n.changeLanguage(DEFAULT_LANGUAGE);
 });
 
 afterEach(async () => {
   vi.unstubAllGlobals();
-  await i18n.changeLanguage("sv");
+  await i18n.changeLanguage(DEFAULT_LANGUAGE);
 });
 
 describe("applying the saved language on load", () => {
   it("switches to the language the viewer saved once /api/me resolves", async () => {
     answer("person-1", "en");
 
-    expect(i18n.language).toBe("sv");
+    expect(i18n.language).toBe("ru");
     await fetchViewer();
 
     expect(i18n.language).toBe("en");
+  });
+
+  it("restores Russian from the saved viewer locale", async () => {
+    answer("person-1", "ru");
+    await fetchViewer();
+    expect(i18n.language).toBe("ru");
+    expect(i18n.t("nav.overview")).toBe("Обзор");
   });
 
   it("keeps the default when the request fails, as before sign-in", async () => {
@@ -105,7 +112,7 @@ describe("applying the saved language on load", () => {
 
     await fetchViewer();
 
-    expect(i18n.language).toBe("sv");
+    expect(i18n.language).toBe("ru");
   });
 
   it("ignores a locale it has no translations for", async () => {
@@ -113,7 +120,7 @@ describe("applying the saved language on load", () => {
 
     await fetchViewer();
 
-    expect(i18n.language).toBe("sv");
+    expect(i18n.language).toBe("ru");
   });
 
   it("does not change the language again for the same answer", async () => {
@@ -199,14 +206,14 @@ describe("a failed language save", () => {
 });
 
 describe("when the session ends", () => {
-  it("returns the interface to Swedish", async () => {
+  it("returns the interface to Russian", async () => {
     answer("person-1", "en");
     await fetchViewer();
     expect(i18n.language).toBe("en");
 
     resetViewerLocale();
 
-    expect(i18n.language).toBe("sv");
+    expect(i18n.language).toBe("ru");
   });
 
   it("does not let a read still on its way bring the language back", async () => {
@@ -217,7 +224,7 @@ describe("when the session ends", () => {
     resetViewerLocale();
     await leaving.land();
 
-    expect(i18n.language).toBe("sv");
+    expect(i18n.language).toBe("ru");
   });
 
   it("applies the language of whoever signs in next", async () => {
@@ -255,7 +262,7 @@ describe("when the session ends", () => {
     expect(i18n.language).toBe("en");
   });
 
-  it("changes nothing when the interface is already Swedish", () => {
+  it("changes nothing when the interface is already Russian", () => {
     const change = vi.spyOn(i18n, "changeLanguage");
 
     resetViewerLocale();

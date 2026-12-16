@@ -75,6 +75,27 @@ describe("the preferred locale", () => {
     });
   });
 
+  it("saves Russian and renders Russian labels with English fallback", async () => {
+    saveOwnProfile.mockResolvedValue({
+      ok: true,
+      value: { preferredLocale: "ru" },
+    });
+    const session = userEvent.setup();
+    render(
+      <ThemeModeProvider>
+        <ProfilePanel viewer={VIEWER} />
+      </ThemeModeProvider>,
+    );
+    await session.selectOptions(screen.getByLabelText(/språk/i), "ru");
+    await session.click(screen.getByRole("button", { name: /^spara$/i }));
+    await waitFor(() => expect(i18n.language).toBe("ru"));
+    expect(saveOwnProfile).toHaveBeenCalledWith({ preferredLocale: "ru" });
+    expect(screen.getByRole("button", { name: "Сохранить" })).toBeTruthy();
+    expect(i18n.t("settings.housingCooperative.organizationNumberHint")).toBe(
+      "Десять цифр, например 769600-1234. Номер печатается в официальных выписках.",
+    );
+  });
+
   it("leaves the sign-in screen alone when the save lands after the session ended", async () => {
     let answerSave: (result: unknown) => void = () => undefined;
     saveOwnProfile.mockReturnValue(
@@ -97,9 +118,9 @@ describe("the preferred locale", () => {
     answerSave({ ok: true, value: { preferredLocale: "en" } });
 
     await waitFor(() => {
-      expect(screen.getByText(/sparat/i)).toBeTruthy();
+      expect(screen.getByText("Сохранено")).toBeTruthy();
     });
-    expect(i18n.language).toBe("sv");
+    expect(i18n.language).toBe("ru");
   });
 
   it("leaves the interface alone when the save is refused", async () => {

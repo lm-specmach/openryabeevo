@@ -17,6 +17,7 @@ import {
   boardMailboxReplyMail,
   type BoardMailboxReplyMailProps,
 } from "../mail/templates";
+import { associationDefaultLocale } from "../settings/default-locale";
 import { REPLY_DELIVERY_FAILURES } from "./board-mailbox-delivery";
 import { loadBoardMailboxSettings } from "./board-mailbox-settings";
 
@@ -264,9 +265,10 @@ export class BoardMailboxMailerService implements OnModuleInit {
 
     let sent: SentMail & { suppressed?: true };
     try {
+      const locale = await associationDefaultLocale(this.prisma);
       sent = await this.mail.send({
         to,
-        ...this.replyMail(message, settings.address),
+        ...this.replyMail(message, settings.address, locale),
         replyTo: settings.address,
         messageId: message.messageId,
         inReplyTo: message.inReplyTo,
@@ -377,22 +379,24 @@ export class BoardMailboxMailerService implements OnModuleInit {
     if (message === null) {
       return null;
     }
-    return this.mail.renderMail(this.replyMail(message, boardAddress));
+    const locale = await associationDefaultLocale(this.prisma);
+    return this.mail.renderMail(this.replyMail(message, boardAddress, locale));
   }
 
   /** The template a reply is sent with, and what fills it in. */
   private replyMail(
     message: { body: string; thread: { subject: string } },
     boardAddress: string,
+    locale: string,
   ): {
-    locale: null;
+    locale: string;
     template: typeof boardMailboxReplyMail;
     props: BoardMailboxReplyMailProps;
   } {
     return {
       // The association's default. See the note at the top of this file: there
       // is no recipient record here to hold a preference.
-      locale: null,
+      locale,
       template: boardMailboxReplyMail,
       props: {
         subject: message.thread.subject,

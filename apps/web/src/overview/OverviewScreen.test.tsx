@@ -33,6 +33,7 @@ const GUARDS: readonly [path: string, capability: string | null][] = [
   ["/api/sublet-queue", "sublets:handle"],
   ["/api/key-order-queue", "keyOrders:handle"],
   ["/api/broker-update-requests", "site:manage"],
+  ["/api/contact-submissions", "signupRequest:decide"],
   ["/api/signup-requests", "signupRequest:decide"],
   ["/api/feed/reports", "chat:moderate"],
 ];
@@ -191,6 +192,12 @@ function answers(): Answers {
     "/api/sublet-queue": ok({ applications: [{ id: "a" }] }),
     "/api/key-order-queue": ok({ orders: [{ id: "a" }, { id: "b" }] }),
     "/api/broker-update-requests": ok({ open: [], answered: [], openTotal: 4 }),
+    "/api/contact-submissions": ok({
+      submissions: [],
+      unhandled: 2,
+      total: 3,
+      nextCursor: null,
+    }),
     "/api/signup-requests": ok([{ id: "a" }]),
     "/api/feed/reports": ok({ reports: [], next: null, mayModerate: true }),
   };
@@ -374,7 +381,7 @@ describe("the overview for a board member", () => {
     // 3 unassigned issues, 2 unanswered threads, no motions, 1 application, 2 key
     // orders, 4 brokers' update requests, 1 account request and no reported
     // posts.
-    expect(await within(line).findByText("13 saker väntar")).toBeTruthy();
+    expect(await within(line).findByText("15 saker väntar")).toBeTruthy();
     const [firstPanel] = await panelHeadings();
     expect(firstPanel).toBe("Väntar på föreningen");
     expect(
@@ -394,13 +401,17 @@ describe("the overview for a board member", () => {
         .getByRole("link", { name: "Att hantera" })
         .getAttribute("href"),
     ).toBe("/board");
-    expect(within(line).getAllByRole("link")).toHaveLength(1);
   });
 
-  it("no longer sets the queues out on the overview", async () => {
+  it("includes website messages in the total without a separate shortcut", async () => {
     renderFor(BOARD_MEMBER);
-    await within(await boardLine()).findByText("13 saker väntar");
+    await within(await boardLine()).findByText("15 saker väntar");
 
+    const line = within(await boardLine());
+    expect(
+      line.queryByText("Obehandlade meddelanden från webbplatsen: 2"),
+    ).toBeNull();
+    expect(line.queryByRole("link", { name: "Att besvara" })).toBeNull();
     expect(screen.queryByRole("heading", { name: "Att hantera" })).toBeNull();
     expect(screen.queryByRole("region")).toBeNull();
     expect(screen.queryByRole("link", { name: "Nya ärenden" })).toBeNull();
@@ -416,7 +427,7 @@ describe("the overview for a board member", () => {
     });
 
     expect(
-      await within(await boardLine()).findByText("Minst 15 saker väntar"),
+      await within(await boardLine()).findByText("Minst 17 saker väntar"),
     ).toBeTruthy();
   });
 
@@ -441,11 +452,20 @@ describe("the overview for a board member", () => {
         answered: [],
         openTotal: 0,
       }),
+      "/api/contact-submissions": ok({
+        submissions: [],
+        unhandled: 0,
+        total: 0,
+        nextCursor: null,
+      }),
       "/api/signup-requests": ok([]),
     });
 
     const line = await boardLine();
     expect(await within(line).findByText("Inget väntar")).toBeTruthy();
+    expect(
+      within(line).queryByRole("link", { name: "Att besvara" }),
+    ).toBeNull();
     expect(
       within(line).getByRole("link", { name: "Att hantera" }),
     ).toBeTruthy();
@@ -463,7 +483,7 @@ describe("the overview for a board member", () => {
     });
 
     expect(
-      await within(await boardLine()).findByText("13 saker väntar"),
+      await within(await boardLine()).findByText("15 saker väntar"),
     ).toBeTruthy();
   });
 });
@@ -636,7 +656,7 @@ describe("a failed read", () => {
       within(line).getByRole("button", { name: "Försök igen" }),
     );
 
-    expect(await within(line).findByText("13 saker väntar")).toBeTruthy();
+    expect(await within(line).findByText("15 saker väntar")).toBeTruthy();
     expect(
       within(line).queryByText("Det som väntar kunde inte räknas."),
     ).toBeNull();

@@ -10,6 +10,7 @@ export type QueueId =
   | "sublets"
   | "keyOrders"
   | "brokerUpdateRequests"
+  | "contactSubmissions"
   | "accountRequests"
   | "chatReports"
   | "importProposals";
@@ -50,6 +51,12 @@ export const QUEUES: readonly {
   {
     id: "brokerUpdateRequests",
     capability: "site:manage",
+    to: "/board/settings/account-requests",
+    closedToSupport: true,
+  },
+  {
+    id: "contactSubmissions",
+    capability: "signupRequest:decide",
     to: "/board/settings/account-requests",
     closedToSupport: true,
   },

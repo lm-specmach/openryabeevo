@@ -70,6 +70,65 @@ beforeEach(() => {
 });
 
 describe("ApartmentSharesPanel", () => {
+  it("previews shares based on apartment area and skips units with zero rooms", async () => {
+    const user = userEvent.setup();
+    const rows = [
+      row({ totalArea: "60.0" }),
+      row({
+        apartmentId: "apartment-2",
+        designation: "Storgatan 12 1002",
+        totalArea: "40.0",
+        initialShareCapital: "125000.00",
+      }),
+      row({ apartmentId: "storage", roomCount: 0, designation: "Storage" }),
+    ];
+    render(
+      <ApartmentSharesPanel
+        rows={rows}
+        onSaved={vi.fn()}
+        onRefresh={onRefresh}
+      />,
+    );
+
+    await user.click(screen.getByRole("button", { name: OPEN }));
+    await user.click(
+      screen.getByRole("button", { name: "Beräkna andelstal efter yta" }),
+    );
+    expect(recordApartmentShares).not.toHaveBeenCalled();
+    await user.click(screen.getByRole("button", { name: SAVE }));
+    expect(recordApartmentShares).toHaveBeenCalledWith({
+      apartments: [
+        expect.objectContaining({
+          apartmentId: "apartment-1",
+          participationShare: "0.60000000",
+        }),
+        expect.objectContaining({
+          apartmentId: "apartment-2",
+          participationShare: "0.40000000",
+          initialShareCapital: "125000.00",
+        }),
+      ],
+    });
+  });
+
+  it("identifies apartments with missing areas without filling shares", async () => {
+    const user = userEvent.setup();
+    render(
+      <ApartmentSharesPanel
+        rows={ROWS}
+        onSaved={vi.fn()}
+        onRefresh={onRefresh}
+      />,
+    );
+    await user.click(screen.getByRole("button", { name: OPEN }));
+    await user.click(
+      screen.getByRole("button", { name: "Beräkna andelstal efter yta" }),
+    );
+    expect(screen.getByText(/Ange ytan.*Storgatan 12 1001/)).toBeTruthy();
+    await user.click(screen.getByRole("button", { name: SAVE }));
+    expect(recordApartmentShares).not.toHaveBeenCalled();
+  });
+
   it("says nothing works a fee out from these figures", () => {
     render(
       <ApartmentSharesPanel

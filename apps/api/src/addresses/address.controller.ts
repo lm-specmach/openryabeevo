@@ -27,13 +27,16 @@ import {
 } from "./address.service";
 
 const addressSchema = z.object({
-  street: z.string().min(1).max(ADDRESS_LIMITS.street),
+  street: z.string().trim().max(ADDRESS_LIMITS.street).default(""),
   number: z.string().min(1).max(ADDRESS_LIMITS.number),
-  // Five digits, with or without the space Swedish postal codes are written
-  // with. Stored as typed: it is printed on statutory extracts.
+  // Keep the entered format for extracts. Swedish codes may contain a
+  // space, while Russian codes have six consecutive digits.
   postalCode: z
     .string()
-    .regex(/^\d{3} ?\d{2}$/, "must be five digits, optionally spaced"),
+    .regex(
+      /^(?:\d{3} ?\d{2}|\d{6})$/,
+      "must be five digits (optionally spaced) or six consecutive digits",
+    ),
   city: z.string().min(1).max(ADDRESS_LIMITS.city),
 });
 

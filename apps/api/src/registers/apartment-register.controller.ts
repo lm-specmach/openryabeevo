@@ -169,6 +169,7 @@ const apartmentParticularsFields = {
   roomCount: z.number().nullable(),
   otherSpaces: z.string().trim().max(500).nullable(),
   livingArea: z.string().trim().max(32).nullable(),
+  totalArea: z.string().trim().max(32).nullish(),
   economicPlanRegisteredOn: calendarDateSchema.nullable(),
 };
 

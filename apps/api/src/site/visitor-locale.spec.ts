@@ -13,6 +13,7 @@ import { visitorLocale } from "./visitor-locale";
 describe("visitorLocale", () => {
   it("takes the first language the visitor asked for that we have", () => {
     expect(visitorLocale("en-GB,en;q=0.9", "sv")).toBe("en");
+    expect(visitorLocale("ru-RU,ru;q=0.9", "sv")).toBe("ru");
     expect(visitorLocale("sv-SE,sv;q=0.9,en;q=0.8", "en")).toBe("sv");
   });
 
@@ -83,6 +84,7 @@ describe("visitorLocale", () => {
 
   it("still answers in something when every language is refused", () => {
     // Nothing is left to prefer, and a page cannot be rendered in no language.
-    expect(visitorLocale("sv;q=0,en;q=0", "sv")).toBe("sv");
+    expect(visitorLocale("sv;q=0,en;q=0", "sv")).toBe("ru");
+    expect(visitorLocale("sv;q=0,en;q=0,ru;q=0", "sv")).toBe("sv");
   });
 });

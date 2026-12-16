@@ -50,6 +50,38 @@ beforeEach(() => {
   createAddress.mockReset();
 });
 
+it.each([
+  ["170001", true],
+  ["11122", true],
+  ["111 22", true],
+  ["170 001", false],
+  ["1700010", false],
+  ["17000A", false],
+])("validates the postal code %s", async (code, valid) => {
+  panel();
+  const postalCode = screen.getByLabelText<HTMLInputElement>("Postnummer");
+  await userEvent.setup().type(postalCode, code);
+  expect(postalCode.checkValidity()).toBe(valid);
+});
+
+it("adds an address without a street", async () => {
+  const user = userEvent.setup();
+  createAddress.mockResolvedValue({ ok: true, value: { id: "address-1" } });
+  panel();
+
+  await user.type(screen.getByLabelText("Nummer"), "30");
+  await user.type(screen.getByLabelText("Postnummer"), "170001");
+  await user.type(screen.getByLabelText("Ort"), "д. Рябеево");
+  await user.click(screen.getByRole("button", { name: "Lägg till adress" }));
+
+  expect(createAddress).toHaveBeenCalledWith({
+    street: "",
+    number: "30",
+    postalCode: "170001",
+    city: "д. Рябеево",
+  });
+});
+
 describe("while an address is being added", () => {
   it("locks the form, so nothing typed is lost when the fields are cleared", async () => {
     const user = userEvent.setup();

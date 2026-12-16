@@ -22,6 +22,7 @@ const LABEL: Readonly<Record<QueueId, TranslationKey>> = {
   sublets: "board.front.queue.sublets",
   keyOrders: "board.front.queue.keyOrders",
   brokerUpdateRequests: "board.front.queue.brokerUpdateRequests",
+  contactSubmissions: "board.front.queue.contactSubmissions",
   accountRequests: "board.front.queue.accountRequests",
   chatReports: "board.front.queue.chatReports",
   importProposals: "board.front.queue.importProposals",

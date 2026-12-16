@@ -569,6 +569,9 @@ model Apartment {
   /// association from supplying where lagenhetsregistret already holds it.
   livingArea Decimal? @db.Decimal(6, 1)
 
+  /// Total area in square metres for participation-share calculation.
+  totalArea Decimal? @db.Decimal(7, 2)
+
   /// The day Bolagsverket registered the economic plan the tenant-ownership
   /// was granted under. BRL 9 kap. 10 § forsta stycket 2: "dagen for
   /// Bolagsverkets registrering av den ekonomiska plan som ligger till grund

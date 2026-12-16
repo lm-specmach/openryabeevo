@@ -2,7 +2,7 @@ import { apiRequest } from "../api/client";
 import i18n from "../i18n";
 
 /** The locales the product ships. Mirrors SUPPORTED_LOCALES on the server. */
-const LOCALES = ["sv", "en"] as const;
+const LOCALES = ["sv", "en", "ru"] as const;
 
 /** The i18next namespace a plugin's own strings live under. */
 export function pluginNamespace(pluginId: string): string {
@@ -18,7 +18,7 @@ export function pluginNamespace(pluginId: string): string {
  * namespace, from the endpoint that serves exactly the bundle the server
  * merged (plan section 7).
  *
- * Both locales are fetched rather than only the active one. The instance's own
+ * All supported locales are fetched rather than only the active one. The instance's own
  * default language and the signed-in person's may differ, and a language
  * switch that leaves a plugin's labels showing as raw keys until a reload is
  * worse than one extra small request.

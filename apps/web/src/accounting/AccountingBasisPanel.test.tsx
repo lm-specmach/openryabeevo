@@ -142,9 +142,9 @@ describe("AccountingBasisPanel", () => {
     // A pattern rather than the text: Intl.NumberFormat gives Swedish a
     // no-break space between the groups, and which one it is has moved between
     // ICU versions.
-    expect(await screen.findByText(/2 rader, 16\s*351,50 kr/u)).toBeTruthy();
-    expect(screen.getByText(/1 rad, 450,00 kr/u)).toBeTruthy();
-    expect(screen.getByText(/16\s*801,50 kr/u)).toBeTruthy();
+    expect(await screen.findByText(/2 rader, 16\s*351,50 RUB/u)).toBeTruthy();
+    expect(screen.getByText(/1 rad, 450,00 RUB/u)).toBeTruthy();
+    expect(screen.getByText(/16\s*801,50 RUB/u)).toBeTruthy();
   });
 
   it("offers the file under the period's own name once it is produced", async () => {
@@ -193,9 +193,9 @@ describe("AccountingBasisPanel", () => {
       await userEvent.type(screen.getByLabelText(label), "2025-07-01");
 
       expect(screen.queryByRole("link")).toBeNull();
-      expect(screen.queryByText(/2 rader, 16\s*351,50 kr/u)).toBeNull();
-      expect(screen.queryByText(/1 rad, 450,00 kr/u)).toBeNull();
-      expect(screen.queryByText(/16\s*801,50 kr/u)).toBeNull();
+      expect(screen.queryByText(/2 rader, 16\s*351,50 RUB/u)).toBeNull();
+      expect(screen.queryByText(/1 rad, 450,00 RUB/u)).toBeNull();
+      expect(screen.queryByText(/16\s*801,50 RUB/u)).toBeNull();
     },
   );
 
@@ -228,7 +228,7 @@ describe("AccountingBasisPanel", () => {
       expect((produce as HTMLButtonElement).disabled).toBe(false);
     });
     expect(screen.queryByRole("link")).toBeNull();
-    expect(screen.queryByText(/16\s*801,50 kr/u)).toBeNull();
+    expect(screen.queryByText(/16\s*801,50 RUB/u)).toBeNull();
   });
 
   it.each([["fees:manage"], ["memberCharges:manage"], []])(

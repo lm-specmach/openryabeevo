@@ -212,7 +212,7 @@ describe("the debiting list", () => {
   it("states the total of what was charged", async () => {
     render(<ChargesScreen />);
 
-    expect(await screen.findByText("Summa 1250.00 kr")).toBeTruthy();
+    expect(await screen.findByText("Summa 1250.00 RUB")).toBeTruthy();
   });
 
   it("prints the VAT rate as a number rather than as a placeholder", async () => {
@@ -852,7 +852,7 @@ describe("a charge made from an issue", () => {
       "apartment-1",
     );
     // The amount is the board's to enter, and lives only on the charge.
-    const amount = screen.getByLabelText("Belopp i kronor") as HTMLInputElement;
+    const amount = screen.getByLabelText("Belopp i rubel") as HTMLInputElement;
     expect(amount.value).toBe("");
 
     await session.type(amount, "1250");

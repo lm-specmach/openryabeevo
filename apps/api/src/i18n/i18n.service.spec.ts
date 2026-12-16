@@ -29,6 +29,8 @@ describe("I18nService", () => {
     ["sv", "sv"],
     ["en", "en"],
     ["sv-SE", "sv"],
+    ["ru", "ru"],
+    ["ru-RU", "ru"],
     ["EN-GB", "en"],
     ["  sv  ", "sv"],
   ])("resolves the language tag %s to %s", (input, expected) => {
@@ -41,6 +43,32 @@ describe("I18nService", () => {
       expect(service.resolveLocale(input)).toBe("sv");
     },
   );
+
+  it("renders Russian translations for the welcome screen and settings", () => {
+    const russian = service.translatorFor("ru");
+    expect(russian("welcome.tagline")).toBe(
+      "Товарищество владеет своими данными",
+    );
+    expect(russian("settings.housingCooperative.organizationNumberHint")).toBe(
+      "Десять цифр, например 769600-1234. Номер печатается в официальных выписках.",
+    );
+  });
+
+  it("uses rubles in every supported locale without changing the amount", () => {
+    const amount = "1234.56";
+    for (const locale of ["en", "sv", "ru"]) {
+      const t = service.translatorFor(locale);
+      expect(t("fees.amountWithUnit", { amount })).toBe(
+        locale === "ru" ? "1234.56 ₽" : "1234.56 RUB",
+      );
+      expect(t("accounting.basis.amountWithUnit", { amount })).toBe(
+        locale === "ru" ? "1234.56 ₽" : "1234.56 RUB",
+      );
+      expect(t("charges.total", { total: amount })).toContain(
+        locale === "ru" ? "1234.56 ₽" : "1234.56 RUB",
+      );
+    }
+  });
 
   it("merges plugin resources under a namespace of their own", () => {
     service.addPluginResources("occupancy-summary", {

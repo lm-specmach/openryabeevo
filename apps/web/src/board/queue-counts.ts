@@ -1,5 +1,6 @@
 import { fetchBoardMailboxThreads } from "../api/board-mailbox";
 import { fetchBrokerUpdateRequests } from "../api/broker-update-requests";
+import { fetchContactSubmissions } from "../api/contact";
 import { fetchReports } from "../api/feed";
 import type { ApiResult } from "../api/client";
 import { fetchIssueQueueCounts } from "../api/issues";
@@ -98,6 +99,12 @@ export const QUEUE_COUNTS: Readonly<
   brokerUpdateRequests: async () =>
     counted(await fetchBrokerUpdateRequests(), (queue) => ({
       count: queue.openTotal,
+      more: false,
+    })),
+
+  contactSubmissions: async () =>
+    counted(await fetchContactSubmissions(), ({ unhandled }) => ({
+      count: unhandled,
       more: false,
     })),
 

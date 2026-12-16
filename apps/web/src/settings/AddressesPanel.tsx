@@ -73,7 +73,6 @@ export function AddressesPanel({
   };
 
   const complete =
-    draft.street.trim() !== "" &&
     draft.number.trim() !== "" &&
     draft.postalCode.trim() !== "" &&
     draft.city.trim() !== "";
@@ -153,7 +152,6 @@ export function AddressesPanel({
                 ref={streetRef}
                 type="text"
                 name="street"
-                required
                 maxLength={ADDRESS_LIMITS.street}
                 autoComplete="off"
                 value={draft.street}
@@ -187,7 +185,7 @@ export function AddressesPanel({
                 name="postalCode"
                 inputMode="numeric"
                 required
-                pattern="\d{3} ?\d{2}"
+                pattern="(?:\d{3} ?\d{2}|\d{6})"
                 autoComplete="off"
                 value={draft.postalCode}
                 onChange={(event) => {

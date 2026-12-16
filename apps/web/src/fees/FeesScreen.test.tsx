@@ -179,7 +179,7 @@ describe("the fee register", () => {
     // Grouped and to the ore, rather than the server's own "3450.50": this is
     // the first screen in the application that formats money at all. Twice,
     // because the row states it and the stamp sums it.
-    const shown = await screen.findAllByText(/3\s*450,50 kr/u);
+    const shown = await screen.findAllByText(/3\s*450,50 RUB/u);
     expect(shown.length).toBeGreaterThan(0);
   });
 
@@ -244,7 +244,7 @@ describe("the andelstal aid", () => {
 
     // Two and a half per cent of 1 200 000 over twelve months is 2 500.
     expect(
-      (await screen.findAllByText(/2\s*500,00 kr/u)).length,
+      (await screen.findAllByText(/2\s*500,00 RUB/u)).length,
     ).toBeGreaterThan(0);
     // Nothing was written: the aid is arithmetic on the screen.
     expect(recordFee).not.toHaveBeenCalled();
@@ -572,7 +572,7 @@ describe("recording a fee", () => {
       "apartment-1",
     );
     await user.type(
-      screen.getByRole("textbox", { name: "Belopp per månad i kronor" }),
+      screen.getByRole("textbox", { name: "Belopp per månad i rubel" }),
       "3600.00",
     );
     await user.click(
@@ -608,7 +608,7 @@ describe("recording a fee", () => {
     await screen.findByText(/Avgiftsregister - gäller/u);
 
     const amount = screen.getByRole("textbox", {
-      name: "Belopp per månad i kronor",
+      name: "Belopp per månad i rubel",
     });
     await user.selectOptions(
       screen.getByRole("combobox", { name: "Lägenhet" }),
@@ -666,7 +666,7 @@ describe("recording a fee", () => {
       await screen.findByText(/Avgiftsregister - gäller/u);
 
       const amount = screen.getByRole("textbox", {
-        name: "Belopp per månad i kronor",
+        name: "Belopp per månad i rubel",
       });
       await user.selectOptions(
         screen.getByRole("combobox", { name: "Lägenhet" }),
@@ -704,7 +704,7 @@ describe("recording a fee", () => {
     await screen.findByText(/Avgiftsregister - gäller/u);
 
     const amount = screen.getByRole("textbox", {
-      name: "Belopp per månad i kronor",
+      name: "Belopp per månad i rubel",
     });
     await user.selectOptions(
       screen.getByRole("combobox", { name: "Lägenhet" }),
@@ -734,7 +734,7 @@ describe("recording a fee", () => {
     await screen.findByText(/Avgiftsregister - gäller/u);
 
     const amount = screen.getByRole("textbox", {
-      name: "Belopp per månad i kronor",
+      name: "Belopp per månad i rubel",
     });
     await user.selectOptions(
       screen.getByRole("combobox", { name: "Lägenhet" }),
@@ -775,7 +775,7 @@ describe("recording a fee", () => {
     await screen.findByText(/Avgiftsregister - gäller/u);
 
     const amount = screen.getByRole("textbox", {
-      name: "Belopp per månad i kronor",
+      name: "Belopp per månad i rubel",
     });
     await user.selectOptions(
       screen.getByRole("combobox", { name: "Lägenhet" }),
@@ -810,7 +810,7 @@ describe("recording a fee", () => {
       "apartment-1",
     );
     await user.type(
-      screen.getByRole("textbox", { name: "Belopp per månad i kronor" }),
+      screen.getByRole("textbox", { name: "Belopp per månad i rubel" }),
       "3600.00",
     );
     await user.click(
@@ -838,7 +838,7 @@ describe("recording a fee", () => {
       "apartment-1",
     );
     await user.type(
-      screen.getByRole("textbox", { name: "Belopp per månad i kronor" }),
+      screen.getByRole("textbox", { name: "Belopp per månad i rubel" }),
       "3 450,50",
     );
     await user.click(
@@ -864,7 +864,7 @@ describe("recording a fee", () => {
       "apartment-1",
     );
     await user.type(
-      screen.getByRole("textbox", { name: "Belopp per månad i kronor" }),
+      screen.getByRole("textbox", { name: "Belopp per månad i rubel" }),
       "500",
     );
     await user.selectOptions(

@@ -1,6 +1,5 @@
 import {
   ADDRESS_LIMITS,
-  floorOfApartmentNumber,
   generateApartmentNumbers,
   HIGHEST_FLOOR,
   LOWEST_FLOOR,
@@ -49,6 +48,7 @@ interface DraftRow {
   /** Stable across edits, so React does not reorder inputs under a cursor. */
   key: number;
   number: string;
+  floor: string;
 }
 
 /** One read of an address's apartments; null when they could not be read. */
@@ -96,15 +96,16 @@ function useFloorLabel(): (floor: number | null) => string {
  * The generator produces a table and the board edits it before a single row is
  * written. That is what makes a generator acceptable for a statutory register:
  * no real building is perfectly rectangular, so the wizard commits the table
- * rather than the formula. Numbers follow the Lantmateriet convention and are
- * always rendered in the mono face, here and everywhere else.
+ * rather than the formula. Sequential numbers keep the generated floor
+ * as a separate field.
  */
 export function ApartmentsPanel({
   addresses,
   onChanged,
   editable = true,
 }: ApartmentsPanelProps): ReactElement {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const sequential = i18n.resolvedLanguage === "ru";
   const floorLabel = useFloorLabel();
 
   /**
@@ -238,14 +239,15 @@ export function ApartmentsPanel({
     setRows(
       generated.map((row, index) => ({
         key: nextKey + index,
-        number: row.number,
+        number: sequential ? String(index + 1) : row.number,
+        floor: String(row.floor),
       })),
     );
     setNextKey(nextKey + generated.length);
   };
 
   const addRow = (): void => {
-    setRows([...rows, { key: nextKey, number: "" }]);
+    setRows([...rows, { key: nextKey, number: "", floor: "" }]);
     setNextKey(nextKey + 1);
   };
 
@@ -255,7 +257,10 @@ export function ApartmentsPanel({
   const commitDraft = (): void => {
     void commit.submit(
       addressId,
-      filled.map((row) => ({ number: row.number.trim() })),
+      filled.map(({ number, floor }) => ({
+        number: number.trim(),
+        floor: floor === "" ? null : Number(floor),
+      })),
     );
   };
 
@@ -515,10 +520,28 @@ export function ApartmentsPanel({
                                 className={FIELD_DATA}
                               />
                             </td>
-                            <td className="py-1.5 pr-3 font-data text-data text-ink-muted">
-                              {floorLabel(
-                                floorOfApartmentNumber(row.number.trim()),
-                              )}
+                            <td className="py-1.5 pr-3">
+                              <input
+                                type="number"
+                                aria-label={t(
+                                  "settings.apartments.table.floor",
+                                )}
+                                min={LOWEST_FLOOR}
+                                max={HIGHEST_FLOOR}
+                                step={1}
+                                value={row.floor}
+                                onChange={(event) => {
+                                  const floor = event.target.value;
+                                  setRows((current) =>
+                                    current.map((candidate) =>
+                                      candidate.key === row.key
+                                        ? { ...candidate, floor }
+                                        : candidate,
+                                    ),
+                                  );
+                                }}
+                                className={FIELD_DATA}
+                              />
                             </td>
                             <td className="py-1.5 text-right">
                               <button

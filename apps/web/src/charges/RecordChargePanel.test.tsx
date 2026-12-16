@@ -85,7 +85,7 @@ describe("the charged party", () => {
     panel();
 
     await userEvent.selectOptions(screen.getByLabelText("Medlem"), "person-1");
-    await userEvent.type(screen.getByLabelText("Belopp i kronor"), "450.00");
+    await userEvent.type(screen.getByLabelText("Belopp i rubel"), "450.00");
     await userEvent.type(
       screen.getByLabelText("Vad debiteringen avser"),
       "Nyckel till cykelrummet",
@@ -112,7 +112,7 @@ describe("the amount", () => {
   async function recordWith(amount: string): Promise<void> {
     panel();
     await userEvent.selectOptions(screen.getByLabelText("Medlem"), "person-1");
-    await userEvent.type(screen.getByLabelText("Belopp i kronor"), amount);
+    await userEvent.type(screen.getByLabelText("Belopp i rubel"), amount);
     await userEvent.type(
       screen.getByLabelText("Vad debiteringen avser"),
       "Byte av lås",
@@ -137,7 +137,7 @@ describe("the amount", () => {
     await recordWith("12,345");
 
     expect(recordCharge).not.toHaveBeenCalled();
-    const field = screen.getByLabelText("Belopp i kronor");
+    const field = screen.getByLabelText("Belopp i rubel");
     expect(field.getAttribute("aria-invalid")).toBe("true");
     expect(screen.getByRole("alert").textContent).toMatch(/två decimaler/u);
   });
@@ -236,7 +236,7 @@ describe("value added tax", () => {
     panel();
 
     await userEvent.selectOptions(screen.getByLabelText("Medlem"), "person-1");
-    await userEvent.type(screen.getByLabelText("Belopp i kronor"), "1000.00");
+    await userEvent.type(screen.getByLabelText("Belopp i rubel"), "1000.00");
     await userEvent.type(
       screen.getByLabelText("Vad debiteringen avser"),
       "Uthyrd parkeringsplats",
@@ -260,7 +260,7 @@ describe("value added tax", () => {
     panel();
 
     await userEvent.selectOptions(screen.getByLabelText("Medlem"), "person-1");
-    await userEvent.type(screen.getByLabelText("Belopp i kronor"), "1000.00");
+    await userEvent.type(screen.getByLabelText("Belopp i rubel"), "1000.00");
     await userEvent.type(
       screen.getByLabelText("Vad debiteringen avser"),
       "Uthyrd parkeringsplats",
@@ -330,7 +330,7 @@ describe("a refusal", () => {
     panel();
 
     await userEvent.selectOptions(screen.getByLabelText("Medlem"), "person-1");
-    await userEvent.type(screen.getByLabelText("Belopp i kronor"), "450.00");
+    await userEvent.type(screen.getByLabelText("Belopp i rubel"), "450.00");
     await userEvent.type(
       screen.getByLabelText("Vad debiteringen avser"),
       "Nyckel at 811228-9874",
@@ -365,7 +365,7 @@ describe("a refusal", () => {
     panel();
 
     await userEvent.selectOptions(screen.getByLabelText("Medlem"), "person-1");
-    await userEvent.type(screen.getByLabelText("Belopp i kronor"), "450.00");
+    await userEvent.type(screen.getByLabelText("Belopp i rubel"), "450.00");
     await userEvent.type(
       screen.getByLabelText("Vad debiteringen avser"),
       "Nycklar at 811228-9874 och 811228-9874",
@@ -386,7 +386,7 @@ describe("a refusal", () => {
     panel();
 
     await userEvent.selectOptions(screen.getByLabelText("Medlem"), "person-1");
-    await userEvent.type(screen.getByLabelText("Belopp i kronor"), "0");
+    await userEvent.type(screen.getByLabelText("Belopp i rubel"), "0");
     await userEvent.type(
       screen.getByLabelText("Vad debiteringen avser"),
       "Felaktig post",
@@ -432,7 +432,7 @@ describe("while a charge is being recorded", () => {
     const settle = holdRequest();
     panel();
 
-    const amount = screen.getByLabelText<HTMLInputElement>("Belopp i kronor");
+    const amount = screen.getByLabelText<HTMLInputElement>("Belopp i rubel");
     const reason = screen.getByLabelText<HTMLInputElement>(
       "Vad debiteringen avser",
     );
@@ -477,7 +477,7 @@ describe("while a charge is being recorded", () => {
         "Vad debiteringen avser",
       );
       await user.selectOptions(screen.getByLabelText("Medlem"), "person-1");
-      await user.type(screen.getByLabelText("Belopp i kronor"), "450.00");
+      await user.type(screen.getByLabelText("Belopp i rubel"), "450.00");
       await user.type(reason, "Nyckel{Enter}");
 
       await waitFor(() => {
@@ -518,7 +518,7 @@ describe("while a charge is being recorded", () => {
       "Vad debiteringen avser",
     );
     await user.selectOptions(screen.getByLabelText("Medlem"), "person-1");
-    await user.type(screen.getByLabelText("Belopp i kronor"), "450.00");
+    await user.type(screen.getByLabelText("Belopp i rubel"), "450.00");
     await user.type(reason, "Nyckel{Enter}");
     await waitFor(() => {
       expect(reason.matches(":disabled")).toBe(true);
@@ -547,7 +547,7 @@ describe("while a charge is being recorded", () => {
     panel();
 
     await user.selectOptions(screen.getByLabelText("Medlem"), "person-1");
-    await user.type(screen.getByLabelText("Belopp i kronor"), "450.00");
+    await user.type(screen.getByLabelText("Belopp i rubel"), "450.00");
     await user.type(screen.getByLabelText("Vad debiteringen avser"), "Nyckel");
     // Safari and macOS Firefox: pressing a button does not focus it.
     (document.activeElement as HTMLElement).blur();
@@ -561,7 +561,7 @@ describe("while a charge is being recorded", () => {
     // The hand-back runs in an effect after the render that clears the field.
     await waitFor(() => {
       expect(
-        screen.getByLabelText<HTMLInputElement>("Belopp i kronor").value,
+        screen.getByLabelText<HTMLInputElement>("Belopp i rubel").value,
       ).toBe("");
       expect(document.activeElement).toBe(submit);
     });

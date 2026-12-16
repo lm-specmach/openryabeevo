@@ -592,7 +592,7 @@ export class FeeService {
   private readAmount(amount: string): string {
     if (!/^\d{1,12}(\.\d{1,2})?$/.test(amount)) {
       throw new FeeError(
-        "That is not a sum of kronor and ore.",
+        "That is not a sum of rubles and kopecks.",
         "amount-not-a-sum",
       );
     }
