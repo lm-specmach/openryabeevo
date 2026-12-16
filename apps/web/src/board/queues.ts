@@ -116,7 +116,7 @@ export function audienceOf(queues: readonly QueueId[]): BoardAudience {
  */
 export async function waitingIn(
   queues: readonly QueueId[],
-): Promise<ApiResult<QueueCount & { contactSubmissions?: number }>> {
+): Promise<ApiResult<QueueCount>> {
   const results = await Promise.all(queues.map((id) => QUEUE_COUNTS[id]()));
   let count = 0;
   let more = false;
@@ -127,9 +127,5 @@ export async function waitingIn(
     count += result.value?.count ?? 0;
     more = more || (result.value?.more ?? false);
   }
-  const contact = results[queues.indexOf("contactSubmissions")];
-  const value = { count, more };
-  return contact?.ok && contact.value
-    ? { ok: true, value: { ...value, contactSubmissions: contact.value.count } }
-    : { ok: true, value };
+  return { ok: true, value: { count, more } };
 }

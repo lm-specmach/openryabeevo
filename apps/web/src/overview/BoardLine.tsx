@@ -17,7 +17,7 @@ import { useRead } from "./use-read";
  *
  * The overview is the house's notice board, so the queues themselves are on
  * the board's own page (ADR 0049) and this line is all the board's work takes
- * here: led by its sign, above the house's panels, with a shortcut for pending website messages.
+ * here: led by its sign, above the house's panels, one number and one link.
  *
  * The line stays when nothing is waiting and says so in words: a line that
  * vanished would read the same as a capability that had been taken away. Its
@@ -56,15 +56,8 @@ export function BoardLine({
     (item) => item.section === "board",
   );
 
-  const contactCount =
-    state.kind === "loaded" ? (state.value.contactSubmissions ?? 0) : 0;
-
   return (
-    <div
-      role="group"
-      aria-labelledby={signId}
-      className={`${ITEM_ROW} flex-wrap`}
-    >
+    <div role="group" aria-labelledby={signId} className={ITEM_ROW}>
       <BoardMark audience={audienceOf(queues)} id={signId} />
       {state.kind === "loading" ? (
         <span role="status" className="text-body text-ink-muted">
@@ -86,20 +79,6 @@ export function BoardLine({
             : state.value.more
               ? t("overview.board.atLeast", { count: state.value.count })
               : t("overview.board.waiting", { count: state.value.count })}
-        </span>
-      )}
-      {contactCount > 0 && (
-        <span className="inline-flex flex-wrap items-baseline gap-x-2 text-body">
-          <span>
-            {t("board.front.queue.contactSubmissions")}: {contactCount}
-          </span>
-          <Link
-            to="/board/settings/$section"
-            params={{ section: "account-requests" }}
-            className={`font-semibold ${ITEM_LINK}`}
-          >
-            {t("overview.board.replyRequired")}
-          </Link>
         </span>
       )}
       {firstBoardPage === undefined ? null : firstBoardPage.to ===

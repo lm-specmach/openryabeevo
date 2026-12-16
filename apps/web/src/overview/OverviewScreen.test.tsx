@@ -403,15 +403,15 @@ describe("the overview for a board member", () => {
     ).toBe("/board");
   });
 
-  it("shows the website messages shortcut without listing the other queues", async () => {
+  it("includes website messages in the total without a separate shortcut", async () => {
     renderFor(BOARD_MEMBER);
     await within(await boardLine()).findByText("15 saker väntar");
 
     const line = within(await boardLine());
     expect(
-      line.getByText("Obehandlade meddelanden från webbplatsen: 2"),
-    ).toBeTruthy();
-    expect(line.getByRole("link", { name: "Att besvara" })).toBeTruthy();
+      line.queryByText("Obehandlade meddelanden från webbplatsen: 2"),
+    ).toBeNull();
+    expect(line.queryByRole("link", { name: "Att besvara" })).toBeNull();
     expect(screen.queryByRole("heading", { name: "Att hantera" })).toBeNull();
     expect(screen.queryByRole("region")).toBeNull();
     expect(screen.queryByRole("link", { name: "Nya ärenden" })).toBeNull();

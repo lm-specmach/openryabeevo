@@ -1362,7 +1362,6 @@
       "more": "Go to the news"
     },
     "board": {
-      "replyRequired": "Needs a reply",
       "waiting_one": "{{count}} thing waiting",
       "waiting_other": "{{count}} things waiting",
       "none": "Nothing waiting",

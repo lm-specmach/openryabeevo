@@ -1362,7 +1362,6 @@
       "more": "Till nyheterna"
     },
     "board": {
-      "replyRequired": "Att besvara",
       "waiting_one": "{{count}} sak väntar",
       "waiting_other": "{{count}} saker väntar",
       "none": "Inget väntar",
