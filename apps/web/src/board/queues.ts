@@ -10,6 +10,7 @@ export type QueueId =
   | "sublets"
   | "keyOrders"
   | "brokerUpdateRequests"
+  | "contactSubmissions"
   | "accountRequests"
   | "chatReports"
   | "importProposals";
@@ -50,6 +51,12 @@ export const QUEUES: readonly {
   {
     id: "brokerUpdateRequests",
     capability: "site:manage",
+    to: "/board/settings/account-requests",
+    closedToSupport: true,
+  },
+  {
+    id: "contactSubmissions",
+    capability: "signupRequest:decide",
     to: "/board/settings/account-requests",
     closedToSupport: true,
   },
@@ -109,7 +116,7 @@ export function audienceOf(queues: readonly QueueId[]): BoardAudience {
  */
 export async function waitingIn(
   queues: readonly QueueId[],
-): Promise<ApiResult<QueueCount>> {
+): Promise<ApiResult<QueueCount & { contactSubmissions?: number }>> {
   const results = await Promise.all(queues.map((id) => QUEUE_COUNTS[id]()));
   let count = 0;
   let more = false;
@@ -120,5 +127,9 @@ export async function waitingIn(
     count += result.value?.count ?? 0;
     more = more || (result.value?.more ?? false);
   }
-  return { ok: true, value: { count, more } };
+  const contact = results[queues.indexOf("contactSubmissions")];
+  const value = { count, more };
+  return contact?.ok && contact.value
+    ? { ok: true, value: { ...value, contactSubmissions: contact.value.count } }
+    : { ok: true, value };
 }

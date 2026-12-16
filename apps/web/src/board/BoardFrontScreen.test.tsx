@@ -25,6 +25,7 @@ const GUARDS: readonly [path: string, capability: string][] = [
   ["/api/sublet-queue", "sublets:handle"],
   ["/api/key-order-queue", "keyOrders:handle"],
   ["/api/broker-update-requests", "site:manage"],
+  ["/api/contact-submissions", "signupRequest:decide"],
   ["/api/signup-requests", "signupRequest:decide"],
   ["/api/feed/reports", "chat:moderate"],
 ];
@@ -79,6 +80,12 @@ function answers(): Answers {
     "/api/sublet-queue": ok({ applications: [{ id: "a" }] }),
     "/api/key-order-queue": ok({ orders: [{ id: "a" }, { id: "b" }] }),
     "/api/broker-update-requests": ok({ open: [], answered: [], openTotal: 4 }),
+    "/api/contact-submissions": ok({
+      submissions: [],
+      unhandled: 2,
+      total: 3,
+      nextCursor: null,
+    }),
     "/api/signup-requests": ok([{ id: "a" }]),
     "/api/feed/reports": ok({ reports: [], next: null, mayModerate: true }),
   };
@@ -226,6 +233,7 @@ describe("the front page for a board member", () => {
       "/board/key-orders",
       "/board/settings/account-requests",
       "/board/settings/account-requests",
+      "/board/settings/account-requests",
       "/board/reports",
     ]);
   });
@@ -258,7 +266,7 @@ describe("the front page for a board member", () => {
     await waitFor(() => {
       expect(screen.queryByRole("link", { name: "Anmälda inlägg" })).toBeNull();
     });
-    expect(screen.getAllByRole("listitem")).toHaveLength(7);
+    expect(screen.getAllByRole("listitem")).toHaveLength(8);
   });
 });
 

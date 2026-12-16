@@ -57,45 +57,59 @@ export function BoardLine({
   );
 
   return (
-    <div role="group" aria-labelledby={signId} className={ITEM_ROW}>
-      <BoardMark audience={audienceOf(queues)} id={signId} />
-      {state.kind === "loading" ? (
-        <span role="status" className="text-body text-ink-muted">
-          {t("app.loading")}
-        </span>
-      ) : state.kind === "failed" ? (
-        <>
-          <span className="text-body text-danger">
-            {t("overview.board.failed")}
+    <div className="flex flex-col gap-3">
+      <div role="group" aria-labelledby={signId} className={ITEM_ROW}>
+        <BoardMark audience={audienceOf(queues)} id={signId} />
+        {state.kind === "loading" ? (
+          <span role="status" className="text-body text-ink-muted">
+            {t("app.loading")}
           </span>
-          <button type="button" onClick={retry} className={QUIET_BUTTON}>
-            {t("app.retry")}
-          </button>
-        </>
-      ) : (
-        <span className="text-body text-ink">
-          {state.value.count === 0
-            ? t("overview.board.none")
-            : state.value.more
-              ? t("overview.board.atLeast", { count: state.value.count })
-              : t("overview.board.waiting", { count: state.value.count })}
-        </span>
-      )}
-      {firstBoardPage === undefined ? null : firstBoardPage.to ===
-        "/board/issues" ? (
+        ) : state.kind === "failed" ? (
+          <>
+            <span className="text-body text-danger">
+              {t("overview.board.failed")}
+            </span>
+            <button type="button" onClick={retry} className={QUIET_BUTTON}>
+              {t("app.retry")}
+            </button>
+          </>
+        ) : (
+          <span className="text-body text-ink">
+            {state.value.count === 0
+              ? t("overview.board.none")
+              : state.value.more
+                ? t("overview.board.atLeast", { count: state.value.count })
+                : t("overview.board.waiting", { count: state.value.count })}
+          </span>
+        )}
+        {firstBoardPage === undefined ? null : firstBoardPage.to ===
+          "/board/issues" ? (
+          <Link
+            to="/board/issues"
+            search={{ view: VIEW_PARAM.UNASSIGNED }}
+            className={`ml-auto text-body font-semibold ${ITEM_LINK}`}
+          >
+            {label(firstBoardPage)}
+          </Link>
+        ) : (
+          <Link
+            to={firstBoardPage.to}
+            className={`ml-auto text-body font-semibold ${ITEM_LINK}`}
+          >
+            {label(firstBoardPage)}
+          </Link>
+        )}
+      </div>
+      {queues.includes("contactSubmissions") && (
         <Link
-          to="/board/issues"
-          search={{ view: VIEW_PARAM.UNASSIGNED }}
-          className={`ml-auto text-body font-semibold ${ITEM_LINK}`}
+          to="/board/settings/$section"
+          params={{ section: "account-requests" }}
+          className={`${ITEM_ROW} ${ITEM_LINK}`}
         >
-          {label(firstBoardPage)}
-        </Link>
-      ) : (
-        <Link
-          to={firstBoardPage.to}
-          className={`ml-auto text-body font-semibold ${ITEM_LINK}`}
-        >
-          {label(firstBoardPage)}
+          {t("board.front.queue.contactSubmissions")}
+          {state.kind === "loaded" && (
+            <span>{state.value.contactSubmissions ?? 0}</span>
+          )}
         </Link>
       )}
     </div>

@@ -7995,6 +7995,7 @@
         "sublets": "Subletting applications to decide",
         "keyOrders": "Key orders to answer",
         "brokerUpdateRequests": "Brokers' update requests",
+        "contactSubmissions": "Unhandled website messages",
         "accountRequests": "Account requests to decide",
         "chatReports": "Reported posts",
         "importProposals": "Proposed member lists to review"
