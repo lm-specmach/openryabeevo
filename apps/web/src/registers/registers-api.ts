@@ -185,6 +185,7 @@ export interface ApartmentRegisterRow {
   otherSpaces: string | null;
   /** Square metres, one decimal. */
   livingArea: string | null;
+  totalArea?: string | null;
   /** The day Bolagsverket registered the economic plan it was granted under. */
   economicPlanRegisteredOn: string | null;
   initialShareCapital: string | null;
@@ -360,6 +361,7 @@ export interface ApartmentParticulars {
   roomCount: number | null;
   otherSpaces: string | null;
   livingArea: string | null;
+  totalArea?: string | null;
   economicPlanRegisteredOn: string | null;
 }
 

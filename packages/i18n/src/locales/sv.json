@@ -3113,6 +3113,10 @@
         "failed": "Fastighetsbeteckningen kunde inte registreras."
       },
       "shares": {
+        "calculateByArea": "Beräkna andelstal efter yta",
+        "missingArea": "Ange ytan för följande lägenheter: {{apartments}}.",
+        "areaPreview": "Granska andelstalen innan du sparar. Utrymmen med noll rum ingår inte.",
+        "areaAndPreviousShare": "Yta (m²) / nuvarande andelstal",
         "title": "Andelstal och insatser",
         "description": "Registrera lägenheternas andelstal och insatser. Alla på en gång, eftersom siffrorna kommer från en stadgebilaga eller ett kalkylblad.",
         "notDerived": "Registret håller siffrorna. Ingenting i Open BRF räknar fram en avgift ur dem: grunderna för beräkning av årsavgiften är en stadgefråga (BRL 9 kap. 5 § första stycket 5) och det är styrelsen som fastställer avgifterna (BRL 9 kap. 13 §). Avgiftsskärmen erbjuder andelstalet som hjälp, inget mer.",
@@ -3140,7 +3144,9 @@
         "areaFor": "Boarea i kvadratmeter för {{apartment}}",
         "spacesFor": "Övriga utrymmen för {{apartment}}",
         "planFor": "Dag då den ekonomiska planen för {{apartment}} registrerades",
+        "totalAreaFor": "Total yta för {{apartment}}",
         "column": {
+          "totalArea": "Total yta (m²)",
           "apartment": "Lägenhet",
           "livingArea": "Boarea (m²)"
         }

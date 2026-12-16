@@ -252,6 +252,7 @@ export interface ApartmentRegisterRow {
   otherSpaces: string | null;
   /** Square metres, one decimal. Not a 10 § field; see `Apartment.livingArea`. */
   livingArea: string | null;
+  totalArea?: string | null;
   economicPlanRegisteredOn: string | null;
   initialShareCapital: string | null;
   participationShare: string | null;
@@ -1436,6 +1437,7 @@ export class ApartmentRegisterService {
                   roomCount: true,
                   otherSpaces: true,
                   livingArea: true,
+                  totalArea: true,
                   economicPlanRegisteredOn: true,
                 },
               });
@@ -1450,6 +1452,7 @@ export class ApartmentRegisterService {
           roomCount: before.roomCount,
           otherSpaces: before.otherSpaces,
           livingArea: before.livingArea?.toFixed(1) ?? null,
+          totalArea: before.totalArea?.toFixed(2) ?? null,
           economicPlanRegisteredOn: formatDateColumn(
             before.economicPlanRegisteredOn,
           ),
@@ -1475,6 +1478,9 @@ export class ApartmentRegisterService {
             roomCount: apartment.submitted.roomCount,
             otherSpaces: apartment.submitted.otherSpaces,
             livingArea: apartment.submitted.livingArea,
+            ...(apartment.submitted.totalArea !== undefined && {
+              totalArea: apartment.submitted.totalArea,
+            }),
             economicPlanRegisteredOn: apartment.economicPlanRegisteredOn,
           },
         });
@@ -1784,6 +1790,7 @@ export class ApartmentRegisterService {
         roomCount: true,
         otherSpaces: true,
         livingArea: true,
+        totalArea: true,
         economicPlanRegisteredOn: true,
         initialShareCapital: true,
         participationShare: true,
@@ -1881,6 +1888,7 @@ export class ApartmentRegisterService {
         roomCount: apartment.roomCount,
         otherSpaces: apartment.otherSpaces,
         livingArea: apartment.livingArea?.toFixed(1) ?? null,
+        totalArea: apartment.totalArea?.toFixed(2) ?? null,
         economicPlanRegisteredOn: formatDateColumn(
           apartment.economicPlanRegisteredOn,
         ),
@@ -2248,12 +2256,13 @@ function readRoomCount(value: number | null): number | null {
  * register follows: an area the board did not state is an area nobody
  * measured.
  */
-function readLivingArea(value: string | null): string | null {
+function readLivingArea(value: string | null, decimals = 1): string | null {
   const trimmed = value?.trim() ?? "";
   if (trimmed === "") {
     return null;
   }
-  if (!/^\d{1,5}(\.\d)?$/.test(trimmed) || !/[1-9]/.test(trimmed)) {
+  const format = decimals === 2 ? /^\d{1,5}(\.\d{1,2})?$/ : /^\d{1,5}(\.\d)?$/;
+  if (!format.test(trimmed) || !/[1-9]/.test(trimmed)) {
     throw new ApartmentRegisterError(
       "That is not an area in square metres.",
       "living-area-not-an-area",
@@ -2270,6 +2279,7 @@ interface ApartmentParticulars {
   roomCount: number | null;
   otherSpaces: string | null;
   livingArea: string | null;
+  totalArea?: string | null;
   economicPlanRegisteredOn: string | null;
 }
 
@@ -2288,6 +2298,9 @@ function readParticulars(values: ApartmentParticulars): ApartmentParticulars {
     // says none is recorded, and the database refuses a blank one.
     otherSpaces: spaces === "" ? null : spaces,
     livingArea: readLivingArea(values.livingArea),
+    ...(values.totalArea !== undefined && {
+      totalArea: readLivingArea(values.totalArea, 2),
+    }),
     economicPlanRegisteredOn: registered === "" ? null : registered,
   };
 }
@@ -2315,12 +2328,23 @@ function sortedByApartment<T extends { apartmentId: string }>(
 function movedParticulars(
   was: ApartmentParticulars,
   becomes: ApartmentParticulars,
-): ("roomCount" | "otherSpaces" | "livingArea" | "economicPlanRegisteredOn")[] {
+): (
+  | "roomCount"
+  | "otherSpaces"
+  | "livingArea"
+  | "totalArea"
+  | "economicPlanRegisteredOn"
+)[] {
   return (
     [
       ["roomCount", was.roomCount === becomes.roomCount],
       ["otherSpaces", was.otherSpaces === becomes.otherSpaces],
       ["livingArea", sameDecimal(was.livingArea, becomes.livingArea)],
+      [
+        "totalArea",
+        becomes.totalArea === undefined ||
+          sameDecimal(was.totalArea ?? null, becomes.totalArea),
+      ],
       [
         "economicPlanRegisteredOn",
         was.economicPlanRegisteredOn === becomes.economicPlanRegisteredOn,

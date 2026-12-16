@@ -3113,6 +3113,10 @@
         "failed": "The property designation could not be recorded."
       },
       "shares": {
+        "calculateByArea": "Calculate shares by area",
+        "missingArea": "Enter the area for these apartments: {{apartments}}.",
+        "areaPreview": "Review the calculated shares before saving. Units with zero rooms are excluded.",
+        "areaAndPreviousShare": "Area (m²) / current share",
         "title": "Participation shares and initial share capital",
         "description": "Record each apartment's participation share and initial share capital. All at once, because the figures come off a bylaws annex or a spreadsheet.",
         "notDerived": "The register holds the figures. Nothing in Open BRF works a fee out from them: the basis for calculating the annual fee is a matter for the bylaws (BRL 9 kap. 5 § första stycket 5) and it is the board that fixes the fees (BRL 9 kap. 13 §). The fee screen offers the participation share as an aid and nothing more.",
@@ -3140,7 +3144,9 @@
         "areaFor": "Living area in square metres for {{apartment}}",
         "spacesFor": "Other spaces for {{apartment}}",
         "planFor": "Day the economic plan for {{apartment}} was registered",
+        "totalAreaFor": "Total area for {{apartment}}",
         "column": {
+          "totalArea": "Total area (m²)",
           "apartment": "Apartment",
           "livingArea": "Living area (m²)"
         }

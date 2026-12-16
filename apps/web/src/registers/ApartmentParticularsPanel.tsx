@@ -39,6 +39,7 @@ interface Draft {
   roomCount: string;
   otherSpaces: string;
   livingArea: string;
+  totalArea: string;
   economicPlanRegisteredOn: string;
 }
 
@@ -55,6 +56,7 @@ function draftOf(particulars: ApartmentParticulars): Draft {
       particulars.roomCount === null ? "" : String(particulars.roomCount),
     otherSpaces: particulars.otherSpaces ?? "",
     livingArea: particulars.livingArea ?? "",
+    totalArea: particulars.totalArea ?? "",
     economicPlanRegisteredOn: particulars.economicPlanRegisteredOn ?? "",
   };
 }
@@ -64,6 +66,7 @@ function sameDraft(a: Draft, b: Draft): boolean {
     a.roomCount === b.roomCount &&
     a.otherSpaces === b.otherSpaces &&
     a.livingArea === b.livingArea &&
+    a.totalArea === b.totalArea &&
     a.economicPlanRegisteredOn === b.economicPlanRegisteredOn
   );
 }
@@ -112,6 +115,7 @@ export function ApartmentParticularsPanel({
           roomCount: row.roomCount,
           otherSpaces: row.otherSpaces,
           livingArea: row.livingArea,
+          ...(row.totalArea !== undefined && { totalArea: row.totalArea }),
           economicPlanRegisteredOn: row.economicPlanRegisteredOn,
         },
       ]),
@@ -186,6 +190,7 @@ export function ApartmentParticularsPanel({
         }
         const rooms = entry.roomCount.trim();
         const area = decimalFromInput(entry.livingArea);
+        const totalArea = decimalFromInput(entry.totalArea);
         const spaces = entry.otherSpaces.trim();
         const registered = entry.economicPlanRegisteredOn.trim();
         return [
@@ -205,6 +210,9 @@ export function ApartmentParticularsPanel({
                   : Number.NaN,
             otherSpaces: spaces === "" ? null : spaces,
             livingArea: area === "" ? null : area,
+            ...(expected.totalArea !== undefined || totalArea !== ""
+              ? { totalArea: totalArea || null }
+              : {}),
             economicPlanRegisteredOn: registered === "" ? null : registered,
             expected,
           },
@@ -293,6 +301,9 @@ export function ApartmentParticularsPanel({
                     {t("registers.apartment.particulars.column.livingArea")}
                   </th>
                   <th scope="col" className={HEAD_CELL}>
+                    {t("registers.apartment.particulars.column.totalArea")}
+                  </th>
+                  <th scope="col" className={HEAD_CELL}>
                     {t("registers.apartment.column.otherSpaces")}
                   </th>
                   <th scope="col" className={HEAD_CELL}>
@@ -345,6 +356,29 @@ export function ApartmentParticularsPanel({
                               change(
                                 row.apartmentId,
                                 "livingArea",
+                                event.target.value,
+                              );
+                            }}
+                            className={FIELD_DATA}
+                          />
+                        </label>
+                      </td>
+                      <td className={`${CELL} w-28`}>
+                        <label className={LABEL}>
+                          <span className="sr-only">
+                            {t("registers.apartment.particulars.totalAreaFor", {
+                              apartment: row.designation,
+                            })}
+                          </span>
+                          <input
+                            type="text"
+                            inputMode="decimal"
+                            value={entry?.totalArea ?? ""}
+                            maxLength={32}
+                            onChange={(event) => {
+                              change(
+                                row.apartmentId,
+                                "totalArea",
                                 event.target.value,
                               );
                             }}
