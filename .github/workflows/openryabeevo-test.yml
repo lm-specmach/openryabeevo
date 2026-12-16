@@ -48,7 +48,7 @@ jobs:
 
       - name: Test backend localization
         working-directory: apps/api
-        run: pnpm exec vp test run src/i18n/i18n.service.spec.ts src/site/visitor-locale.spec.ts src/cli/processing-lines.spec.ts
+        run: pnpm exec vp test run src/i18n/i18n.service.spec.ts src/board-mailbox/board-mailbox-mailer.service.spec.ts src/site/visitor-locale.spec.ts src/cli/processing-lines.spec.ts
 
       - name: Test user interface localization
         working-directory: apps/web

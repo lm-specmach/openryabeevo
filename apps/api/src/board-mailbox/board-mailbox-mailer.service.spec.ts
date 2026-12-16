@@ -47,6 +47,7 @@ function build(sent: SentMail & { suppressed?: true }) {
     },
     association: {
       findUnique: vi.fn().mockResolvedValue({
+        defaultLocale: "ru",
         boardMailboxAddress: "styrelsen@eksemplet.example",
         boardMailboxPop3Host: "pop.eksemplet.example",
         boardMailboxPop3Port: null,
@@ -111,6 +112,7 @@ describe("marking an answer sent", () => {
     // The minted one is still what the answer was handed over with.
     expect(mail.send).toHaveBeenCalledWith(
       expect.objectContaining({
+        locale: "ru",
         messageId: MINTED,
         inReplyTo: "fraga-1@utanfor.example",
       }),
